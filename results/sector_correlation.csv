@@ -1,0 +1,5 @@
+days,mean_pair_corr,spy_var_over_mean_sector_var
+all,0.5968,0.7045
+SPY |r| below 90th pct,0.3987,0.4860
+SPY |r| top 10%,0.7953,0.9073
+SPY |r| top 1%,0.8740,0.9431

@@ -1,0 +1,17 @@
+"""Run every analysis of Returns via Vases in order.
+
+Usage (from the repository root):  python code/run_all.py [--data data/etf_data] [--out output]
+Later scripts read tables written by earlier ones (s04 reads s02 and s03; s07 reads s02 and s05).
+"""
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SCRIPTS = ['s01_sample_statistics.py', 's02_variance_vessels.py', 's03_tail_index.py', 's04_clustering.py',
+           's05_kylix.py', 's06_drawdowns.py', 's07_sectors.py', 's08_crises.py', 's09_bubbles.py']
+
+if __name__ == '__main__':
+    for s in SCRIPTS:
+        print(f'\n===== {s}', flush=True)
+        subprocess.run([sys.executable, str(HERE / s), *sys.argv[1:]], check=True)

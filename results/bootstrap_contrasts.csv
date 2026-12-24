@@ -1,0 +1,49 @@
+comparison,estimate,lo95,hi95,share_same_sign
+Gini: SPY minus highest sector but XLF,0.01559,-0.00605,0.02666,0.913
+Gini: XLF minus SPY,0.03581,0.01511,0.05637,0.9995
+MAD/sd: lowest other sector minus XLF,0.05708,0.02244,0.07989,1.0
+MAD/sd: lowest sector but XLF minus SPY,0.0189,-0.00454,0.03103,0.9385
+MAD/sd: SPY minus XLF,0.03818,0.01302,0.06231,0.9995
+MAD/sd: Laplace 0.7071 minus SPY,0.042,0.00857,0.07332,0.996
+MAD/sd: Laplace 0.7071 minus XLB,0.0016,-0.02331,0.02664,0.525
+MAD/sd: Laplace 0.7071 minus XLE,0.01323,-0.02458,0.04947,0.718
+MAD/sd: Laplace 0.7071 minus XLF,0.08018,0.04403,0.10986,1.0
+MAD/sd: Laplace 0.7071 minus XLI,0.01783,-0.01021,0.04524,0.8755
+MAD/sd: Laplace 0.7071 minus XLK,0.0231,0.00363,0.0431,0.9915
+MAD/sd: Laplace 0.7071 minus XLP,0.00596,-0.02075,0.03748,0.5905
+MAD/sd: Laplace 0.7071 minus XLV,0.00878,-0.01775,0.03632,0.7025
+MAD/sd: Laplace 0.7071 minus XLU,0.01569,-0.0227,0.05386,0.745
+MAD/sd: Laplace 0.7071 minus XLY,0.01036,-0.01113,0.03206,0.798
+G: SPY,-0.04379,-0.06565,-0.02113,1.0
+G: XLB,-0.0399,-0.0592,-0.01604,1.0
+G: XLE,-0.038,-0.06224,-0.01143,0.998
+G: XLF,-0.03172,-0.05487,-0.00305,0.9885
+G: XLI,-0.05332,-0.07503,-0.03098,1.0
+G: XLK,-0.06578,-0.08877,-0.04307,1.0
+G: XLP,-0.02715,-0.05473,-0.00989,0.9955
+G: XLV,-0.02595,-0.04692,0.0046,0.949
+G: XLU,-0.07463,-0.09656,-0.04643,1.0
+G: XLY,-0.05326,-0.07503,-0.02877,1.0
+K: SPY minus Gaussian 0.593,0.10704,0.09291,0.12232,1.0
+K: SPY minus Laplace ln 2,0.00699,-0.00714,0.02227,0.8175
+K: XLB minus Gaussian 0.593,0.07018,0.05776,0.08357,1.0
+K: XLB minus Laplace ln 2,-0.02987,-0.04229,-0.01648,1.0
+K: XLE minus Gaussian 0.593,0.06548,0.05156,0.08075,1.0
+K: XLE minus Laplace ln 2,-0.03457,-0.04849,-0.0193,1.0
+K: XLF minus Gaussian 0.593,0.10875,0.09154,0.12589,1.0
+K: XLF minus Laplace ln 2,0.0087,-0.00851,0.02584,0.8165
+K: XLI minus Gaussian 0.593,0.08418,0.07043,0.09777,1.0
+K: XLI minus Laplace ln 2,-0.01587,-0.02962,-0.00228,0.9865
+K: XLK minus Gaussian 0.593,0.10429,0.09227,0.11657,1.0
+K: XLK minus Laplace ln 2,0.00424,-0.00778,0.01652,0.7505
+K: XLP minus Gaussian 0.593,0.06647,0.05425,0.07951,1.0
+K: XLP minus Laplace ln 2,-0.03358,-0.04579,-0.02054,1.0
+K: XLV minus Gaussian 0.593,0.06818,0.05485,0.08266,1.0
+K: XLV minus Laplace ln 2,-0.03187,-0.0452,-0.01738,1.0
+K: XLU minus Gaussian 0.593,0.06314,0.04887,0.07879,1.0
+K: XLU minus Laplace ln 2,-0.0369,-0.05117,-0.02126,1.0
+K: XLY minus Gaussian 0.593,0.08173,0.06918,0.09474,1.0
+K: XLY minus Laplace ln 2,-0.01832,-0.03087,-0.00531,0.997
+"mad_kurt: lowest of XLF, SPY, XLK minus highest of the rest",0.02011,0.00705,0.02575,0.9985
+"sd_over_medad: lowest of XLF, SPY, XLK minus highest of the rest",0.121,0.00457,0.18722,0.9785
+"H_over_medad: lowest of XLF, SPY, XLK minus highest of the rest",0.05393,0.00405,0.07978,0.9835

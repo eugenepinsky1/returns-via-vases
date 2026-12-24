@@ -2,7 +2,7 @@
 
 Code, result tables and figures for
 
-> E. Pinsky, *Returns via Vases: Variance, Tails and Crises in the S&P 500 and Its Sectors*. Manuscript in preparation for the *Journal of Risk and Financial Management*.
+> E. Pinsky, *Returns via Vases: Variance as Volume, Absolute Deviation as Wall, and Heavy Tails in the S&P 500 and Its Sectors*. Manuscript in preparation for the *Journal of Risk and Financial Management*.
 
 The paper reads a record of daily returns as a vessel: each horizontal slice is a trading day, and its cross-sectional area is that day's squared return. The vessel's capacity is realized variance, and its Lorenz curve shows how much of the variance came from the most volatile days. The paper draws these vessels for SPY and the nine original Select Sector SPDR funds (XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY) over 7043 common trading days, from 23 December 1998 to 23 December 2026. It studies the concentration of variance, tail indices, variance against mean absolute deviation and the Pietra index, volatility clustering, the kylix shape of returns (an exponential bulk under a Pareto rim), drawdowns, differences between sectors, six market crises, three bubbles and longer horizons.
 

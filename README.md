@@ -43,6 +43,7 @@ Run on the price files used for the paper, the scripts reproduce every table in 
 | `s10_volume_and_shadow.py` | Section 5, Figure 5, Table 3; correlation check of Section 9 | `volume_and_shadow.csv`, `fig_shadow.png` |
 | `s11_horizons.py` | Section 12, Figure 16, Table 7 | `horizons.csv`, `fig_horizons.png` |
 | `s12_split_2018.py` | Appendix Table A2 | `split_2018.csv` |
+| `s13_median_axis.py` | Section 5.3 and Remark 3 (median axis, MAD skewness and kurtosis, the waist) | `median_axis.csv`, `median_axis_stability.csv`, `median_axis_benchmarks.csv` |
 
 `common.py` holds the shared pieces: data loading, the Gini coefficient, top shares, the Hill estimator, L-moments, drawdown episodes and the plotting style. The paper's other figures (1, 4, 6, 9, 13, 14 and 17) are reproduced from E. Pinsky, *The Vase as an Income Distribution*, and are not made here.
 
@@ -57,6 +58,7 @@ The figures in `figures/` are those in the paper. Scripts s01–s09 draw the sam
 - A drawdown runs from a high to the next new high; its depth is the largest fall within it. Hazard bins are 1% wide up to 20% and 5% wide up to 60%.
 - Crisis episodes are SPY drawdowns of 15% or more (`THRESHOLD` in `s08_crises.py`).
 - Section 5 (`s10`) measures MAD about the mean of log returns; the Pietra index of gross returns uses simple returns. Its correlation check sorts days by SPY's same-day move and by SPY's volatility over the 21 days before, with a block bootstrap of 2000 resamples of 21-day blocks (seed 0).
+- Section 5.3 (`s13`) measures deviations from the median of log returns; the sub-periods are 1998–2007, 1998–2012, 2013–2026 and the full sample; the Gaussian and Laplace benchmarks are computed from the laws, not simulated.
 - Section 12 (`s11`) and Table A2 (`s12`) use demeaned returns. At each horizon h, statistics are averaged over the h possible starting days of non-overlapping h-day returns; the benchmark is 500 shuffles of the daily returns (seed 0).
 - Each run-up starts at the lowest close in the three years before the fund's peak. LPPLS bounds: 0.1 ≤ m ≤ 0.9, 6 ≤ ω ≤ 13, and t_c between the peak and 15% of the window length after it.
 

@@ -4,7 +4,7 @@ Code, result tables and figures for
 
 > E. Pinsky, *Returns via Vases: Variance, Tails and Crises in the S&P 500 and Its Sectors*. Manuscript in preparation for the *Journal of Risk and Financial Management*.
 
-The paper reads a record of daily returns as a vessel: each horizontal slice is a trading day, and its cross-sectional area is that day's squared return. The vessel's capacity is realized variance, and its Lorenz curve shows how much of the variance came from the most volatile days. The paper draws these vessels for SPY and the nine original Select Sector SPDR funds (XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY) over 7043 common trading days, from 23 December 1998 to 23 December 2026. It studies the concentration of variance, tail indices, volatility clustering, the kylix shape of returns (an exponential bulk under a Pareto rim), drawdowns, differences between sectors, six market crises and three bubbles.
+The paper reads a record of daily returns as a vessel: each horizontal slice is a trading day, and its cross-sectional area is that day's squared return. The vessel's capacity is realized variance, and its Lorenz curve shows how much of the variance came from the most volatile days. The paper draws these vessels for SPY and the nine original Select Sector SPDR funds (XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY) over 7043 common trading days, from 23 December 1998 to 23 December 2026. It studies the concentration of variance, tail indices, variance against mean absolute deviation and the Pietra index, volatility clustering, the kylix shape of returns (an exponential bulk under a Pareto rim), drawdowns, differences between sectors, six market crises, three bubbles and longer horizons.
 
 ## Repository layout
 
@@ -22,7 +22,7 @@ Requires Python 3.9 or later.
 ```
 pip install -r requirements.txt
 python code/download_spy_sector_etfs.py      # daily prices from Yahoo Finance into data/etf_data
-python code/run_all.py                       # every analysis, into output/ (about 20 s)
+python code/run_all.py                       # every analysis, into output/ (about a minute)
 ```
 
 Each script can also run on its own; all take `--data` (default `data/etf_data`) and `--out` (default `output`). Two scripts read tables written by earlier ones: `s04` needs the outputs of `s02` and `s03`, and `s07` needs those of `s02` and `s05`.
@@ -34,16 +34,19 @@ Run on the price files used for the paper, the scripts reproduce every table in 
 | `s01_sample_statistics.py` | Table 1 | `sample_statistics.csv`, `table1_stats.tex` |
 | `s02_variance_vessels.py` | Section 4.1, Figure 2, Table 2 (Gini and top shares) | `lorenz_variance.csv`, `fig_variance_vessels.png` |
 | `s03_tail_index.py` | Section 4.2, Figure 3, Table 2 (tail index) | `hill_tail_index.csv`, `running_kurtosis.csv`, `fig_tails_kurtosis.png` |
-| `s04_clustering.py` | Section 6, Figure 7, Table 2 | `clustering_ratio.csv`, `fig_clustering.png`, `table2_shape.tex` |
-| `s05_kylix.py` | Sections 4.3 and 5, Figure 6, Table 3 | `kylix_fit.csv`, `fig_kylix.png`, `table3_kylix.tex` |
-| `s06_drawdowns.py` | Section 7, Figure 9 | `drawdown_episodes.csv`, `drawdown_hazard.csv`, `fig_drawdowns.png` |
-| `s07_sectors.py` | Section 8, Figure 10 | `lorenz_distance.csv`, `sector_correlation.csv`, `fig_sectors.png` |
-| `s08_crises.py` | Section 9, Figure 11, Table 4 | `event_windows.csv`, `rolling_gini.csv`, `fig_events.png`, `table4_events.tex` |
-| `s09_bubbles.py` | Section 10, Figure 14, Table 5 | `bubble_fits.csv`, `fig_bubbles.png`, `table5_bubbles.tex` |
+| `s04_clustering.py` | Section 7, Figure 8, Table 2 | `clustering_ratio.csv`, `fig_clustering.png`, `table2_shape.tex` |
+| `s05_kylix.py` | Sections 4.3 and 6, Figure 7, Table 4 | `kylix_fit.csv`, `fig_kylix.png`, `table4_kylix.tex` |
+| `s06_drawdowns.py` | Section 8, Figure 10 | `drawdown_episodes.csv`, `drawdown_hazard.csv`, `fig_drawdowns.png` |
+| `s07_sectors.py` | Section 9, Figure 11 | `lorenz_distance.csv`, `sector_correlation.csv`, `fig_sectors.png` |
+| `s08_crises.py` | Section 10, Figure 12, Table 5 | `event_windows.csv`, `rolling_gini.csv`, `fig_events.png`, `table5_events.tex` |
+| `s09_bubbles.py` | Section 11, Figure 15, Table 6 | `bubble_fits.csv`, `fig_bubbles.png`, `table6_bubbles.tex` |
+| `s10_volume_and_shadow.py` | Section 5, Figure 5, Table 3; correlation check of Section 9 | `volume_and_shadow.csv`, `fig_shadow.png` |
+| `s11_horizons.py` | Section 12, Figure 16, Table 7 | `horizons.csv`, `fig_horizons.png` |
+| `s12_split_2018.py` | Appendix Table A2 | `split_2018.csv` |
 
-`common.py` holds the shared pieces: data loading, the Gini coefficient, top shares, the Hill estimator, L-moments, drawdown episodes and the plotting style. The paper's other figures (1, 4, 5, 8, 12, 13 and 15) are reproduced from E. Pinsky, *The Vase as an Income Distribution*, and are not made here.
+`common.py` holds the shared pieces: data loading, the Gini coefficient, top shares, the Hill estimator, L-moments, drawdown episodes and the plotting style. The paper's other figures (1, 4, 6, 9, 13, 14 and 17) are reproduced from E. Pinsky, *The Vase as an Income Distribution*, and are not made here.
 
-The figures in `figures/` are those in the paper. The scripts draw the same figures with plain matplotlib settings, so small details of styling can differ. Text labels in Figures 2, 3, 10 and 11 are placed by hand for this data and may need moving if the data change.
+The figures in `figures/` are those in the paper. Scripts s01–s09 draw the same figures with plain matplotlib settings, so small details of styling can differ; s10–s11 draw exactly the paper's Figures 5 and 16. Tables 3, 7 and A2 are written as CSV files; `s10` prints the LaTeX rows of Table 3. Text labels in Figures 2, 3, 11 and 12 are placed by hand for this data and may need moving if the data change.
 
 ## Choices fixed in the code
 
@@ -53,6 +56,8 @@ The figures in `figures/` are those in the paper. The scripts draw the same figu
 - Kylix threshold chosen among the 50th to 99th percentiles of |r|, in steps of 0.5, by the Kolmogorov–Smirnov distance.
 - A drawdown runs from a high to the next new high; its depth is the largest fall within it. Hazard bins are 1% wide up to 20% and 5% wide up to 60%.
 - Crisis episodes are SPY drawdowns of 15% or more (`THRESHOLD` in `s08_crises.py`).
+- Section 5 (`s10`) measures MAD about the mean of log returns; the Pietra index of gross returns uses simple returns. Its correlation check sorts days by SPY's same-day move and by SPY's volatility over the 21 days before, with a block bootstrap of 2000 resamples of 21-day blocks (seed 0).
+- Section 12 (`s11`) and Table A2 (`s12`) use demeaned returns. At each horizon h, statistics are averaged over the h possible starting days of non-overlapping h-day returns; the benchmark is 500 shuffles of the daily returns (seed 0).
 - Each run-up starts at the lowest close in the three years before the fund's peak. LPPLS bounds: 0.1 ≤ m ≤ 0.9, 6 ≤ ω ≤ 13, and t_c between the peak and 15% of the window length after it.
 
 ## License

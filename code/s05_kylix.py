@@ -1,7 +1,7 @@
-"""Sections 4.3 and 5: kylix fit (exponential bulk, Pareto rim), L-moments and three-slice
-estimators of the tail index (Figure 6, fig_kylix; Table 3).
+"""Sections 4.3 and 6: kylix fit (exponential bulk, Pareto rim), L-moments and three-slice
+estimators of the tail index (Figure 7, fig_kylix; Table 4).
 
-Writes kylix_fit.csv, fig_kylix.png and table3_kylix.tex.
+Writes kylix_fit.csv, fig_kylix.png and table4_kylix.tex.
 """
 import warnings
 
@@ -101,7 +101,7 @@ def main():
     fig.savefig(out / 'fig_kylix.png')
     plt.close(fig)
 
-    # ---- Table 3
+    # ---- Table 4
     f2 = latex_num
     L = [r"\begin{table}[H]", r"\caption{The kylix of returns and the tail index from three slices. Threshold $u$ between the exponential bulk and the Pareto rim of $|r|$ (as a percentile and in per cent), chosen to minimize the Kolmogorov--Smirnov (KS) distance; maximum-likelihood index of the rim above $u$; KS distance of the composite and of a pure exponential; L-skewness $\tau_3$ and L-kurtosis $\tau_4$ of $|r|$ (exponential: $1/3$ and $1/6$); three-slice estimates of the rim's index from the quartiles of $|r|$ above $u$: the band's exact mean, the trapezoid, Simpson's rule and Bowley's skewness.\label{tab:kylix}}",
          r"\begin{adjustwidth}{-\extralength}{0cm}", r"\begin{tabularx}{\fulllength}{lCCCCCCCCCCC}", r"\toprule",
@@ -109,7 +109,7 @@ def main():
     for _, k in ky.iterrows():
         L.append(f"{k.ticker} & {k.q_u * 100:.1f} & {f2(k.u_pct)} & {f2(k.alpha_tail)} & {f2(k.ks, 3)} & {f2(k.ks_pure_exp, 3)} & {f2(k.tau3, 3)} & {f2(k.tau4, 3)} & {f2(k.tail_band_exact)} & {f2(k.tail_trapezoid)} & {f2(k.tail_simpson)} & {f2(k.tail_bowley)}\\\\")
     L += [r"\bottomrule", r"\end{tabularx}", r"\end{adjustwidth}", r"\end{table}"]
-    (out / 'table3_kylix.tex').write_text('\n'.join(L) + '\n')
+    (out / 'table4_kylix.tex').write_text('\n'.join(L) + '\n')
 
 
 if __name__ == '__main__':

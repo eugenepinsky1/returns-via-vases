@@ -9,7 +9,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SCRIPTS = ['s01_sample_statistics.py', 's02_variance_vessels.py', 's03_tail_index.py', 's04_clustering.py',
-           's05_kylix.py', 's06_drawdowns.py', 's07_sectors.py', 's08_crises.py', 's09_bubbles.py']
+           's05_kylix.py', 's06_drawdowns.py', 's07_sectors.py', 's08_crises.py', 's09_bubbles.py',
+           's10_volume_and_shadow.py', 's11_horizons.py', 's12_split_2018.py']
 
 if __name__ == '__main__':
     for s in SCRIPTS:

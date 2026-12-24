@@ -1,7 +1,7 @@
-"""Section 9: vessels around market crises (Figure 11, fig_events; Table 4).
+"""Section 10: vessels around market crises (Figure 12, fig_events; Table 5).
 
 Episodes = SPY drawdowns (total return, high to next new high) of 15% or more.
-Writes event_windows.csv, rolling_gini.csv, fig_events.png and table4_events.tex.
+Writes event_windows.csv, rolling_gini.csv, fig_events.png and table5_events.tex.
 """
 import numpy as np
 import pandas as pd
@@ -69,7 +69,7 @@ def main():
     rg.to_csv(out / 'rolling_gini.csv', float_format='%.4f')
     print(pd.DataFrame({'max': rg.max().round(3), 'date': rg.idxmax().dt.date}).to_string())
 
-    # ---- Figure 11
+    # ---- Figure 12
     plt = set_style()
     import matplotlib.dates as mdates
     evs = ev[ev.ticker == 'SPY'].reset_index(drop=True)
@@ -116,7 +116,7 @@ def main():
     fig.savefig(out / 'fig_events.png')
     plt.close(fig)
 
-    # ---- Table 4
+    # ---- Table 5
     L = [r"\begin{table}[H]", r"\caption{Market episodes: SPY drawdowns (total return) of 15\% or more, from the high to the trough. For each: trading days from high to trough; SPY's depth; the deepest and shallowest drawdowns among the ten funds within the episode; SPY's annualized volatility in the 252 days before the high, from high to trough, and in the 252 days after the trough; and the fund for which the episode held the largest share of its total 1998--2026 variance.\label{tab:events}}",
          r"\begin{adjustwidth}{-\extralength}{0cm}", r"\small", r"\begin{tabularx}{\fulllength}{Xlrrllrrrl}", r"\toprule",
          r" & & & \textbf{SPY} & & & \multicolumn{3}{c}{\textbf{SPY volatility (\%)}} & \textbf{Largest}\\",
@@ -125,7 +125,7 @@ def main():
     for _, r in summ.iterrows():
         L.append(f"{NAMES.get(r.episode, r.episode)} & {pd.Timestamp(r.peak):%b %Y}--{pd.Timestamp(r.trough):%b %Y} & {int(r.days)} & {r.spy_depth * 100:.0f}\\% & {r.deepest} ({r.deepest_dd * 100:.0f}\\%) & {r.shallowest} ({r.shallowest_dd * 100:.0f}\\%) & {r.spy_vol_b * 100:.0f} & {r.spy_vol_d * 100:.0f} & {r.spy_vol_a * 100:.0f} & {r.top_share} ({r.top_share_val * 100:.0f}\\%)\\\\")
     L += [r"\bottomrule", r"\end{tabularx}", r"\end{adjustwidth}", r"\end{table}"]
-    (out / 'table4_events.tex').write_text('\n'.join(L) + '\n')
+    (out / 'table5_events.tex').write_text('\n'.join(L) + '\n')
 
 
 if __name__ == '__main__':

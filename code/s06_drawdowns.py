@@ -1,4 +1,4 @@
-"""Section 7: drawdown episodes and the hazard of drawdown depth (Figure 9, fig_drawdowns).
+"""Section 8: drawdown episodes and the hazard of drawdown depth (Figure 10, fig_drawdowns).
 
 Writes drawdown_episodes.csv, drawdown_hazard.csv and fig_drawdowns.png.
 """

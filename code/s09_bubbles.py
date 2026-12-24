@@ -1,6 +1,6 @@
-"""Section 10: LPPLS, power-law and exponential fits to three run-ups (Figure 14, fig_bubbles; Table 5).
+"""Section 11: LPPLS, power-law and exponential fits to three run-ups (Figure 15, fig_bubbles; Table 6).
 
-Writes bubble_fits.csv, fig_bubbles.png and table5_bubbles.tex.
+Writes bubble_fits.csv, fig_bubbles.png and table6_bubbles.tex.
 """
 import numpy as np
 import pandas as pd
@@ -103,7 +103,7 @@ def main():
     fig.savefig(out / 'fig_bubbles.png')
     plt.close(fig)
 
-    # ---- Table 5
+    # ---- Table 6
     L = [r"\begin{table}[H]", r"\caption{Three run-ups, from the lowest close in the three years before the peak (or the start of the data) to the peak: run-up, mean growth rate of the log price per year, fitted critical time $t_c$ and its distance after the peak in calendar days, LPPLS exponent $m$ and angular frequency $\omega$, and $R^2$ of the LPPLS, pure power-law and exponential fits. An asterisk marks a parameter on its search bound.\label{tab:bubbles}}",
          r"\begin{adjustwidth}{-\extralength}{0cm}", r"\small", r"\begin{tabularx}{\fulllength}{lllrrlrrrCCC}", r"\toprule",
          r" & & & & & & \textbf{Days} & & & \multicolumn{3}{c}{\textbf{$R^2$}}\\", r"\cmidrule(lr){10-12}",
@@ -112,7 +112,7 @@ def main():
         mstr = f"{r.m:.2f}" + ('*' if (abs(r.m - 0.1) < 1e-3 or abs(r.m - 0.9) < 1e-3) else '')
         L.append(f"{r.ticker} & {pd.Timestamp(r.start):%d %b %Y} & {pd.Timestamp(r.peak):%d %b %Y} & {r.runup_pct:.0f}\\% & {r.growth_per_yr:.2f} & {pd.Timestamp(r.tc_date):%d %b %Y} & {int(r.tc_minus_peak_days)} & {mstr} & {r.omega:.1f} & {r.R2_lppls:.2f} & {r.R2_powerlaw:.2f} & {r.R2_exp:.2f}\\\\")
     L += [r"\bottomrule", r"\end{tabularx}", r"\end{adjustwidth}", r"\end{table}"]
-    (out / 'table5_bubbles.tex').write_text('\n'.join(L) + '\n')
+    (out / 'table6_bubbles.tex').write_text('\n'.join(L) + '\n')
 
 
 if __name__ == '__main__':

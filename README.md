@@ -34,21 +34,22 @@ Run on the price files used for the paper, the scripts reproduce every table in 
 | `s01_sample_statistics.py` | Table 1 | `sample_statistics.csv`, `table1_stats.tex` |
 | `s02_variance_vessels.py` | Section 4.1, Figure 2, Table 2 (Gini and top shares) | `lorenz_variance.csv`, `fig_variance_vessels.png` |
 | `s03_tail_index.py` | Section 4.2, Figure 3, Table 2 (tail index) | `hill_tail_index.csv`, `running_kurtosis.csv`, `fig_tails_kurtosis.png` |
-| `s04_clustering.py` | Section 7, Figure 8, Table 2 | `clustering_ratio.csv`, `fig_clustering.png`, `table2_shape.tex` |
-| `s05_kylix.py` | Sections 4.3 and 6, Figure 7, Table 4 | `kylix_fit.csv`, `fig_kylix.png`, `table4_kylix.tex` |
-| `s06_drawdowns.py` | Section 8, Figure 10 | `drawdown_episodes.csv`, `drawdown_hazard.csv`, `fig_drawdowns.png` |
-| `s07_sectors.py` | Section 9, Figure 11 | `lorenz_distance.csv`, `sector_correlation.csv`, `fig_sectors.png` |
-| `s08_crises.py` | Section 10, Figure 12, Table 5 | `event_windows.csv`, `rolling_gini.csv`, `fig_events.png`, `table5_events.tex` |
-| `s09_bubbles.py` | Section 11, Figure 15, Table 6 | `bubble_fits.csv`, `fig_bubbles.png`, `table6_bubbles.tex` |
+| `s04_clustering.py` | Section 7, Figure 9, Table 2 | `clustering_ratio.csv`, `fig_clustering.png`, `table2_shape.tex` |
+| `s05_kylix.py` | Sections 4.3 and 6, Figure 8, Table 4 | `kylix_fit.csv`, `fig_kylix.png`, `table4_kylix.tex` |
+| `s06_drawdowns.py` | Section 8, Figure 11 | `drawdown_episodes.csv`, `drawdown_hazard.csv`, `fig_drawdowns.png` |
+| `s07_sectors.py` | Section 9, Figure 12 | `lorenz_distance.csv`, `sector_correlation.csv`, `fig_sectors.png` |
+| `s08_crises.py` | Section 10, Figure 13, Table 5 | `event_windows.csv`, `rolling_gini.csv`, `fig_events.png`, `table5_events.tex` |
+| `s09_bubbles.py` | Section 11, Figure 16, Table 6 | `bubble_fits.csv`, `fig_bubbles.png`, `table6_bubbles.tex` |
 | `s10_volume_and_shadow.py` | Section 5, Figure 5, Table 3; correlation check of Section 9 | `volume_and_shadow.csv`, `fig_shadow.png` |
-| `s11_horizons.py` | Section 12, Figure 16, Table 7 | `horizons.csv`, `fig_horizons.png` |
+| `s11_horizons.py` | Section 12, Figure 17, Table 7 | `horizons.csv`, `fig_horizons.png` |
 | `s12_split_2018.py` | Appendix Table A2 | `split_2018.csv` |
 | `s13_median_axis.py` | Section 5.3 and Remark 3 (median axis, MAD skewness and kurtosis, the waist) | `median_axis.csv`, `median_axis_stability.csv`, `median_axis_benchmarks.csv` |
 | `s14_bootstrap.py` | Appendix C, Table A3, and the intervals quoted in Sections 4, 5.1, 5.3 and 9 | `bootstrap_intervals.csv`, `bootstrap_contrasts.csv` |
+| `s15_lmoments.py` | Sections 5.4 and 5.5, Figure 6, Appendix Table A4 | `lmoments_full.csv`, `lmoments_bootstrap.csv`, `lmoments_standardized.csv`, `annual_shape.csv`, `fig_annual_shape.png` |
 
 `common.py` holds the shared pieces: data loading, the Gini coefficient, top shares, the Hill estimator, L-moments, drawdown episodes and the plotting style. The paper's other figures (1, 4, 6, 9, 13, 14 and 17) are reproduced from E. Pinsky, *The Vase as an Income Distribution*, and are not made here.
 
-The figures in `figures/` are those in the paper. Scripts s01–s09 draw the same figures with plain matplotlib settings, so small details of styling can differ; s10–s11 draw exactly the paper's Figures 5 and 16. Tables 3, 7 and A2 are written as CSV files; `s10` prints the LaTeX rows of Table 3. Text labels in Figures 2, 3, 11 and 12 are placed by hand for this data and may need moving if the data change.
+The figures in `figures/` are those in the paper. Scripts s01–s09 draw the same figures with plain matplotlib settings, so small details of styling can differ; s10, s11 and s15 draw exactly the paper's Figures 5, 17 and 6. Tables 3, 7 and A2 are written as CSV files; `s10` prints the LaTeX rows of Table 3. Text labels in Figures 2, 3, 12 and 13 are placed by hand for this data and may need moving if the data change.
 
 ## Choices fixed in the code
 
@@ -61,6 +62,7 @@ The figures in `figures/` are those in the paper. Scripts s01–s09 draw the sam
 - Section 5 (`s10`) measures MAD about the mean of log returns; the Pietra index of gross returns uses simple returns. Its correlation check sorts days by SPY's same-day move and by SPY's volatility over the 21 days before, with a block bootstrap of 2000 resamples of 21-day blocks (seed 0).
 - Section 5.3 (`s13`) measures deviations from the median of log returns; the sub-periods are 1998–2007, 1998–2012, 2013–2026 and the full sample; the Gaussian and Laplace benchmarks are computed from the laws, not simulated.
 - Appendix C (`s14`) uses circular moving blocks of 21 trading days, the same blocks for all ten funds, 2000 resamples (seed 0) and percentile intervals; `s14` prints the LaTeX rows of Table A3.
+- Sections 5.4–5.5 (`s15`) use unbiased probability-weighted moments for the L-moments, calendar years with at least 200 trading days, a within-year bootstrap (300 resamples, seed 1) for the standard error of a year's L-kurtosis, and the block bootstrap of `s14` for Table A4, whose LaTeX rows it prints.
 - Section 12 (`s11`) and Table A2 (`s12`) use demeaned returns. At each horizon h, statistics are averaged over the h possible starting days of non-overlapping h-day returns; the benchmark is 500 shuffles of the daily returns (seed 0).
 - Each run-up starts at the lowest close in the three years before the fund's peak. LPPLS bounds: 0.1 ≤ m ≤ 0.9, 6 ≤ ω ≤ 13, and t_c between the peak and 15% of the window length after it.
 

@@ -90,14 +90,15 @@ def main():
 
     # ---------------------------------------------------------------- ten small figures, one per example
     plt = set_style()
+    GRN, GRN_L, GRN_M, PUR = '#1b7837', '#d9f0d3', '#a6dba0', '#762a83'   # example colours: greens, purple accent
     figs = {}
     SZ = (3.4, 2.15)
     rad = np.sort(a); order = np.argsort(a, kind='stable')
 
-    def discs(ax, radii, full=True, fc='#cddbeb'):
+    def discs(ax, radii, full=True, fc=GRN_L):
         for i, x in enumerate(radii):
             ax.add_patch(plt.Rectangle((-x if full else 0, i / n), (2 if full else 1) * x, 1 / n, facecolor=fc,
-                                       edgecolor='#1f4e8c', lw=0.7))
+                                       edgecolor=GRN, lw=0.7))
 
     # 1. the variance vessel
     fig, ax = plt.subplots(figsize=SZ, layout='constrained')
@@ -133,12 +134,12 @@ def main():
     discs(ax, rad, full=False)
     Rs = sd ** 2 / mad; hh = (mad / sd) ** 2; xb = sd ** 2 / (2 * mad); ys = (1 + gini(a)) / 2
     ax.plot([0, Rs, Rs, 0], [1 - hh, 1 - hh, 1, 1], color='#6B6B6B', ls='--', lw=0.9)
-    ax.plot(mad, 0.5, 'o', ms=6, mfc=ORG, mec='white', zorder=5)
-    ax.plot(xb, ys, 's', ms=6, mfc='#1f4e8c', mec='white', zorder=5)
-    ax.annotate(f'centroid of the profile:\nMAD = 2, height 0.50', xy=(mad, 0.5), xytext=(2.8, 0.03), fontsize=7, color=ORG,
-                arrowprops=dict(arrowstyle='-', color=ORG, lw=0.6))
+    ax.plot(mad, 0.5, 'o', ms=6, mfc=PUR, mec='white', zorder=5)
+    ax.plot(xb, ys, 's', ms=6, mfc=GRN, mec='white', zorder=5)
+    ax.annotate(f'centroid of the profile:\nMAD = 2, height 0.50', xy=(mad, 0.5), xytext=(2.8, 0.03), fontsize=7, color=PUR,
+                arrowprops=dict(arrowstyle='-', color=PUR, lw=0.6))
     ax.annotate(f'centroid of the half-silhouette:\n$\\bar x$ = 1.75, height {ys:.2f}', xy=(xb, ys), xytext=(2.7, 0.66), fontsize=7,
-                color='#1f4e8c', arrowprops=dict(arrowstyle='-', color='#1f4e8c', lw=0.6))
+                color=GRN, arrowprops=dict(arrowstyle='-', color=GRN, lw=0.6))
     ax.text(Rs + 0.1, 1 - hh - 0.03, 'two-level record:\n4/7 of days move 3.5', fontsize=7, color='#4d4d4d', va='top')
     ax.set_xlim(0, 7.5); ax.set_ylim(0, 1.02); ax.set_xlabel('distance from the axis'); ax.set_ylabel('rank of the day')
     figs['fig_toy03_pappus'] = fig
@@ -147,13 +148,13 @@ def main():
     fig, ax = plt.subplots(figsize=SZ, layout='constrained')
     cc = np.linspace(-5, 3, 801)
     wgt = lambda c: np.where(r < c, 1 - A, A)
-    for lab, y, col, ls in (('water', [np.mean((r - c) ** 2) for c in cc], '#1f4e8c', '-'),
-                            ('wall', [np.mean(np.abs(r - c)) for c in cc], ORG, '-'),
-                            ('weighted water', [np.mean(wgt(c) * (r - c) ** 2) for c in cc], '#1f4e8c', '--'),
-                            ('weighted wall', [np.mean(wgt(c) * np.abs(r - c)) for c in cc], ORG, '--')):
+    for lab, y, col, ls in (('water', [np.mean((r - c) ** 2) for c in cc], GRN, '-'),
+                            ('wall', [np.mean(np.abs(r - c)) for c in cc], PUR, '-'),
+                            ('weighted water', [np.mean(wgt(c) * (r - c) ** 2) for c in cc], GRN, '--'),
+                            ('weighted wall', [np.mean(wgt(c) * np.abs(r - c)) for c in cc], PUR, '--')):
         y = np.asarray(y); ax.plot(cc, y / y.min(), color=col, ls=ls, lw=1.2, label=lab)
-    ax.plot([0], [1], 'o', color='#1f4e8c', ms=4); ax.plot([1], [1], 'o', color=ORG, ms=4)
-    ax.plot([q['expectile20']], [1], 'o', mfc='white', mec='#1f4e8c', ms=4); ax.plot([-3, -1], [1, 1], color=ORG, lw=3, alpha=0.6)
+    ax.plot([0], [1], 'o', color=GRN, ms=4); ax.plot([1], [1], 'o', color=PUR, ms=4)
+    ax.plot([q['expectile20']], [1], 'o', mfc='white', mec=GRN, ms=4); ax.plot([-3, -1], [1, 1], color=PUR, lw=3, alpha=0.6)
     ax.text(0, 0.8, 'mean 0', ha='center', fontsize=7); ax.text(1.6, 0.92, 'median 1', ha='left', fontsize=7, va='top')
     ax.text(q['expectile20'] + 0.2, 0.62, 'expectile\n−1.69', ha='center', fontsize=7); ax.text(-4.0, 0.62, 'VaR band\n−3 to −1', ha='center', fontsize=7)
     ax.set_ylim(0.55, 2.6); ax.set_xlim(-5, 3)
@@ -167,12 +168,12 @@ def main():
     ax.plot(xs, np.abs(xs - 100), color='#1a1a1a', lw=1)
     vals, cnt = np.unique(S, return_counts=True)
     for v, c in zip(vals, cnt):
-        col = '#1f4e8c' if v > 100 else (ORG if v < 100 else '#6B6B6B')
+        col = GRN if v > 100 else (PUR if v < 100 else '#6B6B6B')
         ax.scatter([v] * c, [abs(v - 100)] * c, s=[18 * c], color=col, zorder=5)
         if c > 1: ax.text(v + 0.3, abs(v - 100) - 0.75, f'×{c}', fontsize=7, color=col)
     ax.axhline(2, color='#6B6B6B', ls='--', lw=0.8)
     ax.text(105.9, 0.4, 'dashed: average\npayoff 2 = MAD', ha='right', va='bottom', fontsize=7)
-    ax.text(103.6, 5.0, 'call: 1', color='#1f4e8c', fontsize=7); ax.text(93.0, 5.0, 'put: 1', color=ORG, fontsize=7)
+    ax.text(103.6, 5.0, 'call: 1', color=GRN, fontsize=7); ax.text(93.0, 5.0, 'put: 1', color=PUR, fontsize=7)
     ax.set_xlabel('price tomorrow (strike 100 = forward)'); ax.set_ylabel('straddle payoff')
     ax.set_ylim(-0.3, 6.6)
     figs['fig_toy05_straddle'] = fig
@@ -183,15 +184,15 @@ def main():
     ys_ = np.zeros(n)
     for v in np.unique(srt_):
         idx = np.where(srt_ == v)[0]; ys_[idx] = np.arange(len(idx)) * 0.18
-    cols = [ORG] * 5 + ['#1f4e8c'] * 5
+    cols = [PUR] * 5 + [GRN] * 5
     ax.scatter(srt_, ys_, color=cols, s=26, zorder=5)
     ax.axvline(1, color='#1a1a1a', lw=0.9); ax.text(1, 1.32, 'median 1', ha='center', fontsize=7)
-    for m_, col, lab in ((-1.8, ORG, 'down half: mean −1.8'), (1.8, '#1f4e8c', 'up half: mean 1.8')):
+    for m_, col, lab in ((-1.8, PUR, 'down half: mean −1.8'), (1.8, GRN, 'up half: mean 1.8')):
         ax.plot([m_, m_], [-0.15, 0.85], color=col, ls='--', lw=0.9)
-    ax.annotate('', xy=(-1.8, 0.95), xytext=(1, 0.95), arrowprops=dict(arrowstyle='<->', color=ORG, lw=0.9))
-    ax.text(-0.4, 1.0, 'd = 2.8', color=ORG, fontsize=7, ha='center', va='bottom')
-    ax.annotate('', xy=(1.8, 0.95), xytext=(1, 0.95), arrowprops=dict(arrowstyle='<->', color='#1f4e8c', lw=0.9))
-    ax.text(1.4, 1.0, 'u = 0.8', color='#1f4e8c', fontsize=7, ha='left', va='bottom')
+    ax.annotate('', xy=(-1.8, 0.95), xytext=(1, 0.95), arrowprops=dict(arrowstyle='<->', color=PUR, lw=0.9))
+    ax.text(-0.4, 1.0, 'd = 2.8', color=PUR, fontsize=7, ha='center', va='bottom')
+    ax.annotate('', xy=(1.8, 0.95), xytext=(1, 0.95), arrowprops=dict(arrowstyle='<->', color=GRN, lw=0.9))
+    ax.text(1.4, 1.0, 'u = 0.8', color=GRN, fontsize=7, ha='left', va='bottom')
     ax.text(-6.4, 0.55, 'H = (u + d)/2 = 1.8\nG = (u − d)/(u + d) = −0.56', fontsize=7)
     ax.set_xlim(-6.8, 5); ax.set_ylim(-0.3, 1.5); ax.set_yticks([]); ax.spines['left'].set_visible(False)
     ax.set_xlabel('daily move')
@@ -201,8 +202,8 @@ def main():
     fig, ax = plt.subplots(figsize=SZ, layout='constrained')
     dm = np.sort(np.abs(r - M))
     discs(ax, dm)
-    ax.plot([-1, 1], [0.5, 0.5], color=ORG, lw=2)
-    ax.text(2.1, 0.5, 'waist: MedAD = 1', color=ORG, fontsize=7, va='center')
+    ax.plot([-1, 1], [0.5, 0.5], color=PUR, lw=2)
+    ax.text(2.1, 0.5, 'waist: MedAD = 1', color=PUR, fontsize=7, va='center')
     ax.plot([-1.8, -1.8, 1.8, 1.8], [0, 1, 1, 0], color='#6B6B6B', ls='--', lw=0.9)
     ax.text(2.1, 0.04, 'dashed: H = 1.8\nK = (2 + 0.8)/(2·1.8) = 0.78', fontsize=7, color='#4d4d4d')
     ax.set_xlim(-7.8, 7.8); ax.set_ylim(0, 1.02); ax.set_xticks([-6, -3, 0, 3, 6]); ax.set_xticklabels(['6', '3', '0', '3', '6'])
@@ -213,8 +214,8 @@ def main():
     fig, ax = plt.subplots(figsize=SZ, layout='constrained')
     Ks = np.linspace(93, 105, 241)
     ax.plot(Ks, [np.mean(np.abs(S - k)) for k in Ks], color='#1a1a1a', lw=1.1)
-    ax.plot(100, 2.0, 'o', color='#1f4e8c', ms=5); ax.annotate('forward: 2 (MAD)', xy=(100, 2.0), xytext=(96.3, 1.25), color='#1f4e8c', fontsize=7, arrowprops=dict(arrowstyle='-', color='#1f4e8c', lw=0.6))
-    ax.plot(101, 1.8, 's', color=ORG, ms=5); ax.text(101.9, 1.55, 'median: 1.8 (H)', color=ORG, fontsize=7)
+    ax.plot(100, 2.0, 'o', color=GRN, ms=5); ax.annotate('forward: 2 (MAD)', xy=(100, 2.0), xytext=(96.3, 1.25), color=GRN, fontsize=7, arrowprops=dict(arrowstyle='-', color=GRN, lw=0.6))
+    ax.plot(101, 1.8, 's', color=PUR, ms=5); ax.text(101.9, 1.55, 'median: 1.8 (H)', color=PUR, fontsize=7)
     ax.axhline(2 * q['lambda2'], color='#6B6B6B', ls='--', lw=0.8)
     ax.text(93.2, 2.85, 'dashed: 2λ₂ = 2.76', fontsize=7, va='bottom')
     ax.scatter(S, [np.mean(np.abs(S - k)) for k in S], s=10, color='#6B6B6B', zorder=4)
@@ -224,20 +225,20 @@ def main():
     # 9. clustering: squared moves in time order
     fig, ax = plt.subplots(figsize=SZ, layout='constrained')
     days = np.arange(1, n + 1)
-    ax.bar(days, r ** 2, color=['#cddbeb' if d not in (7, 8) else '#9ec1e6' for d in days], edgecolor='#1f4e8c', lw=0.7)
-    ax.axvspan(6.5, 8.5, color=ORG, alpha=0.12, lw=0)
-    ax.text(7.5, 38, 'two-day window:\n52 of 70 = 74%,\nκ = 1', ha='center', va='bottom', fontsize=7, color=ORG)
+    ax.bar(days, r ** 2, color=[GRN_L if d not in (7, 8) else GRN_M for d in days], edgecolor=GRN, lw=0.7)
+    ax.axvspan(6.5, 8.5, color=PUR, alpha=0.12, lw=0)
+    ax.text(7.5, 38, 'two-day window:\n52 of 70 = 74%,\nκ = 1', ha='center', va='bottom', fontsize=7, color=PUR)
     ax.set_xticks(days); ax.set_xlabel('day'); ax.set_ylabel('squared move (slice area)'); ax.set_ylim(0, 52)
     figs['fig_toy09_clustering'] = fig
 
     # 10. pools
     fig, ax = plt.subplots(figsize=SZ, layout='constrained')
     dd = np.arange(0, n + 1); top_ = np.maximum.accumulate(p)
-    ax.fill_between(dd, p, top_, color='#9ec1e6', lw=0)
-    ax.plot(dd, p, 'o-', color='#1a1a1a', ms=3, lw=1); ax.plot(dd, top_, color='#1f4e8c', ls='--', lw=0.9)
+    ax.fill_between(dd, p, top_, color=GRN_M, lw=0)
+    ax.plot(dd, p, 'o-', color='#1a1a1a', ms=3, lw=1); ax.plot(dd, top_, color=GRN, ls='--', lw=0.9)
     k = int(np.argmax(D))
-    ax.annotate('', xy=(k, p[k]), xytext=(k, top_[k]), arrowprops=dict(arrowstyle='<->', color=ORG, lw=1))
-    ax.text(7.35, 93.4, 'deepest pool: 9\n6 ≤ 9 ≤ 10', color=ORG, fontsize=7)
+    ax.annotate('', xy=(k, p[k]), xytext=(k, top_[k]), arrowprops=dict(arrowstyle='<->', color=PUR, lw=1))
+    ax.text(7.35, 93.4, 'deepest pool: 9\n6 ≤ 9 ≤ 10', color=PUR, fontsize=7)
     ax.set_xlabel('day'); ax.set_ylabel('price'); ax.set_xticks(range(0, 11, 2)); ax.set_ylim(93, 106)
     figs['fig_toy10_pools'] = fig
     # Shows: fig_toy01..10: one small picture per example of the ten-day record (vessel, wall, Pappus, axes, straddle, median halves, waist, straddle prices, clustering, pools).

@@ -1,5 +1,5 @@
 """Section 5.2, "Centroids, Gyration and Axes": Pappus's theorems, the typical slices, the
-equivalent two-level record, the radius of gyration and the four axes (Figure 6, Table 4).
+equivalent two-level record, the radius of gyration and the four axes (Figure 7, Tables 5 and 6).
 
 Usage: python code/s18_geometry.py [--data data/etf_data] [--out output]
 Reads daily log returns (log_returns.csv). With rho_t = |r_t - mean| and the vessel of discs of
@@ -11,7 +11,7 @@ radius rho_t and thickness 1/n, writes geometry.csv with, for each fund:
   gyration about its axis, k = sqrt(E rho^4 / (2 E rho^2)), and kurtosis = 2 (k/sd)^2; mean, median,
   the 5% value-at-risk (quantile), the 5% expected shortfall (mean of the days at or below it), its
   deviation mean - ES, and the 5% expectile.
-Also writes table_geometry.tex (rows of Table 4) and fig_geometry.png (Figure 6).
+Also writes table_geometry.tex (rows of Table 5) and fig_geometry.png (Figure 7).
 """
 import sys
 from pathlib import Path
@@ -56,7 +56,7 @@ def main():
                      f"{latex_num(x.var5_pct, 2)} & {latex_num(x.es5_pct, 2)} & {latex_num(x.expectile5_pct, 2)}\\\\\n")
     print(open(out / 'table_geometry.tex').read())
 
-    # ---------------------------------------------------------------- Figure 6
+    # ---------------------------------------------------------------- Figure 7
     plt = set_style()
     r = R['SPY'].values; mu = r.mean(); rho = np.sort(np.abs(r - mu)); n = len(r)
     sd = np.sqrt(np.mean(rho ** 2)); x = rho / sd; mad = x.mean(); Rs = 1 / mad; h = mad ** 2

@@ -1,4 +1,4 @@
-"""Section 11: LPPLS, power-law and exponential fits to three run-ups (Figure 15, fig_bubbles; Table 6).
+"""Section 11: LPPLS, power-law and exponential fits to three run-ups (Figure 18, fig_bubbles; Table 7).
 
 Writes bubble_fits.csv, fig_bubbles.png and table6_bubbles.tex.
 """
@@ -103,7 +103,7 @@ def main():
     fig.savefig(out / 'fig_bubbles.png')
     plt.close(fig)
 
-    # ---- Table 6
+    # ---- Table 7
     L = [r"\begin{table}[H]", r"\caption{Three run-ups, from the lowest close in the three years before the peak (or the start of the data) to the peak: run-up, mean growth rate of the log price per year, fitted critical time $t_c$ and its distance after the peak in calendar days, LPPLS exponent $m$ and angular frequency $\omega$, and $R^2$ of the LPPLS, pure power-law and exponential fits. An asterisk marks a parameter on its search bound.\label{tab:bubbles}}",
          r"\begin{adjustwidth}{-\extralength}{0cm}", r"\small", r"\begin{tabularx}{\fulllength}{lllrrlrrrCCC}", r"\toprule",
          r" & & & & & & \textbf{Days} & & & \multicolumn{3}{c}{\textbf{$R^2$}}\\", r"\cmidrule(lr){10-12}",

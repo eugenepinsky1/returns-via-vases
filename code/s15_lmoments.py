@@ -1,4 +1,4 @@
-"""Section 5.4, "Shape: L-Moments", and Section 5.5, "Shape Year by Year": Figure 6 and Table A4.
+"""Section 5.5, "Shape: L-Moments", and Section 5.6, "Shape Year by Year": Figure 7 and Table A4.
 
 Usage: python code/s15_lmoments.py [--data data/etf_data] [--out output]
 Reads daily log returns (log_returns.csv). Writes

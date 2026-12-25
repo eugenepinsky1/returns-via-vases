@@ -1,5 +1,5 @@
 """Sections 4.3 and 6: kylix fit (exponential bulk, Pareto rim), L-moments and three-slice
-estimators of the tail index (Figure 7, fig_kylix; Table 4).
+estimators of the tail index (Figure 9, fig_kylix; Table 5).
 
 Writes kylix_fit.csv, fig_kylix.png and table4_kylix.tex.
 """
@@ -101,7 +101,7 @@ def main():
     fig.savefig(out / 'fig_kylix.png')
     plt.close(fig)
 
-    # ---- Table 4
+    # ---- Table 5
     f2 = latex_num
     L = [r"\begin{table}[H]", r"\caption{The kylix of returns and the tail index from three slices. Threshold $u$ between the exponential bulk and the Pareto rim of $|r|$ (as a percentile and in per cent), chosen to minimize the Kolmogorov--Smirnov (KS) distance; maximum-likelihood index of the rim above $u$; KS distance of the composite and of a pure exponential; L-skewness $\tau_3$ and L-kurtosis $\tau_4$ of $|r|$ (exponential: $1/3$ and $1/6$); three-slice estimates of the rim's index from the quartiles of $|r|$ above $u$: the band's exact mean, the trapezoid, Simpson's rule and Bowley's skewness.\label{tab:kylix}}",
          r"\begin{adjustwidth}{-\extralength}{0cm}", r"\begin{tabularx}{\fulllength}{lCCCCCCCCCCC}", r"\toprule",

@@ -1,4 +1,4 @@
-"""Section 5, "The Median Axis": the numbers quoted in Section 5.2 and in Remark "The waist".
+"""Section 5, "The Median Axis": the numbers quoted in Section 5.4 and in Remark "The waist".
 
 Usage: python code/s13_median_axis.py [--data data/etf_data] [--out output]
 Reads daily log returns (log_returns.csv). Writes median_axis.csv (one row per fund),

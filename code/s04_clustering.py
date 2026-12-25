@@ -1,4 +1,4 @@
-"""Section 7: volatility clustering ratios against shuffled returns (Figure 8; Table 2).
+"""Section 7: volatility clustering ratios against shuffled returns (Figure 10; Table 2).
 
 Writes clustering_ratio.csv, fig_clustering.png and table2_shape.tex.
 Table 2 also needs lorenz_variance.csv (s02) and hill_tail_index.csv (s03) in --out.

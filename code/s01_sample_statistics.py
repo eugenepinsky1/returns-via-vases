@@ -33,14 +33,14 @@ def main():
 
     f = latex_num
     lines = [r"\begin{table}[H]",
-             r"\caption{Daily log returns of SPY and the nine sector funds, 23 December 1998 to 23 December 2026 ($n=7043$ days each). Mean and volatility are annualized with 252 days; kurtosis is excess kurtosis. Worst and best days are daily log returns, in per cent, with their dates.\label{tab:stats}}",
+             r"\caption{Daily log returns of SPY and the nine sector funds, 23 December 1998 to 23 December 2026 ($n=7043$ days each). Mean and volatility are annualized with 252 days; kurtosis is excess kurtosis. Worst and best days are daily log returns (in per cent) with their dates. Consumer Discr.: Consumer Discretionary.\label{tab:stats}}",
              r"\begin{adjustwidth}{-\extralength}{0cm}",
              r"\begin{tabularx}{\fulllength}{llCCCCcc}",
              r"\toprule",
              r"\textbf{Fund} & \textbf{Sector} & \textbf{Mean (\%)} & \textbf{Vol. (\%)} & \textbf{Skew.} & \textbf{Kurt.} & \textbf{Worst day} & \textbf{Best day}\\",
              r"\midrule"]
     for _, r in st.iterrows():
-        sec = r['sector'].replace('&', '\\&')
+        sec = r['sector'].replace('&', '\\&').replace('Discretionary', 'Discr.')
         lines.append(f"{r['ticker']} & {sec} & {f(r['ann_mean_pct'])} & {f(r['ann_vol_pct'])} & {f(r['skew'])} & {f(r['excess_kurtosis'])} & {f(r['min_pct'])} ({r['min_date']}) & {f(r['max_pct'])} ({r['max_date']})\\\\")
     lines += [r"\bottomrule", r"\end{tabularx}", r"\end{adjustwidth}", r"\end{table}"]
     (out / 'table1_stats.tex').write_text('\n'.join(lines) + '\n')

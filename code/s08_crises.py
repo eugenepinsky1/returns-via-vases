@@ -1,4 +1,4 @@
-"""Section 10: vessels around market crises (Figure 17, fig_events; Table 9).
+"""Section 10: vessels around market crises (Figure 18, fig_events; Table 9).
 
 Episodes = SPY drawdowns (total return, high to next new high) of 15% or more.
 Writes event_windows.csv, rolling_gini.csv, fig_events.png and table5_events.tex.
@@ -69,7 +69,7 @@ def main():
     rg.to_csv(out / 'rolling_gini.csv', float_format='%.4f')
     print(pd.DataFrame({'max': rg.max().round(3), 'date': rg.idxmax().dt.date}).to_string())
 
-    # ---- Figure 17
+    # ---- Figure 18
     plt = set_style()
     import matplotlib.dates as mdates
     evs = ev[ev.ticker == 'SPY'].reset_index(drop=True)

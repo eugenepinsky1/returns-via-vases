@@ -1,4 +1,4 @@
-"""Section 4.1: variance vessels and Lorenz curves of squared returns (Figure 2; Table 2, left columns).
+"""Section 4.1: variance vessels and Lorenz curves of squared returns (Figure 3; Table 2, left columns).
 
 Writes lorenz_variance.csv and fig_variance_vessels.png.
 """

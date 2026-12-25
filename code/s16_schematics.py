@@ -1,5 +1,5 @@
-"""Sections 6 and 8: the schematic vessels of Figure 9 (fig_exponential_vessel: exponential bowl,
-Pareto horn and the kylix) and Figure 13 (fig_hazard_ladder: the hazard ladder), with photographs
+"""Sections 6 and 8: the schematic vessels of Figure 10 (fig_exponential_vessel: exponential bowl,
+Pareto horn and the kylix) and Figure 14 (fig_hazard_ladder: the hazard ladder), with photographs
 of real vessels from The Metropolitan Museum of Art's Open Access collection (public domain).
 
 Usage: python code/s16_schematics.py [--data data/etf_data] [--out output]
@@ -62,7 +62,7 @@ def main():
     plt = set_style()
     p = np.linspace(0, 0.995, 600)
 
-    # ------------------------------------------------------------------ Figure 9
+    # ------------------------------------------------------------------ Figure 10
     cone = lambda q: 3 * q ** 2                                   # radius linear in height
     expo = lambda q: -np.log1p(-q)
     a15, xm15 = 1.5, 1 / 3
@@ -129,7 +129,7 @@ def main():
     fig.savefig(out / 'fig_exponential_vessel.png')
     fig7 = fig
 
-    # ------------------------------------------------------------------ Figure 13
+    # ------------------------------------------------------------------ Figure 14
     def gompertz_q(eta, q):                    # Y with hazard eta*exp(y): S(y) = exp(-eta (e^y - 1))
         return np.log1p(-np.log1p(-q) / eta)
     eta = optimize.brentq(lambda e: shape(gompertz_q(e, P))[0] - 0.10, 1e-4, 50)

@@ -1,4 +1,4 @@
-"""Section 5.1: Pappus's two theorems illustrated on a cone (Figure 5, fig_pappus).
+"""Section 5.1: Pappus's two theorems illustrated on a cone (Figure 6, fig_pappus).
 
 Usage: python code/s19_pappus.py [--out output]
 (a) Surface area: the slant segment of a cone, of length s, has its centroid at distance r/2 from the

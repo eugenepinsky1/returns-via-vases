@@ -1,7 +1,7 @@
-"""Section 9: vessels across sectors (Figure 11, fig_sectors), Lorenz-curve distances and
-sector correlations on calm and volatile days.
+"""Section 9: vessels across sectors (Figures 12 and 13, fig_sectors and fig_sectors_shape),
+Lorenz-curve distances and sector correlations on calm and volatile days.
 
-Writes lorenz_distance.csv, sector_correlation.csv and fig_sectors.png.
+Writes lorenz_distance.csv, sector_correlation.csv, fig_sectors.png and fig_sectors_shape.png.
 Needs lorenz_variance.csv (s02) and kylix_fit.csv (s05) in --out.
 """
 import numpy as np
@@ -56,7 +56,7 @@ def main():
     corr.to_csv(out / 'sector_correlation.csv', index=False, float_format='%.4f')
     print(corr.round(3).to_string(index=False))
 
-    # ---- Figure 11
+    # ---- Figures 12 and 13
     plt = set_style()
     L_ = pd.read_csv(out / 'lorenz_variance.csv').set_index('ticker')
     ky = pd.read_csv(out / 'kylix_fit.csv')
@@ -66,49 +66,55 @@ def main():
     kk = np.linspace(-0.6, 0.4, 200)                       # generalized Pareto shape
     t3g = (1 - kk) / (3 + kk); t4g = (1 - kk) * (2 - kk) / ((3 + kk) * (4 + kk))
 
-    fig = plt.figure(figsize=(7.2, 5.6), layout='constrained')
-    gs = fig.add_gridspec(2, 2, height_ratios=[1.1, 1])
-    ax = fig.add_subplot(gs[0, :])
+    # Figure: the ten vessels
+    fig1, ax = plt.subplots(figsize=(7.2, 3.0), layout='constrained')
     for j, t in enumerate(ordG):
         r_ = np.sort(np.abs(lr[t].values)); r_ = r_ / np.sqrt(np.mean(r_ ** 2)); r_ = r_[keep]; hh_ = hgt[keep]; x0 = j * 7.5
         col = FOC.get(t, '#7a7a7a')
         ax.fill_betweenx(hh_, x0 - r_, x0 + r_, color='#dce6f2' if t not in FOC else ('#e8e8e8' if t == 'SPY' else '#f6dccd'), lw=0)
         ax.plot(x0 + r_, hh_, color=col, lw=0.8); ax.plot(x0 - r_, hh_, color=col, lw=0.8)
         ax.plot([x0 - r_[-1], x0 + r_[-1]], [hh_[-1]] * 2, color=col, lw=0.8)
-        ax.text(x0, -0.1, t, ha='center', va='top', color=col if t in FOC else '#1a1a1a', fontsize=8)
-        ax.text(x0, -0.2, f'{L_.loc[t, "gini_r2"]:.2f}', ha='center', va='top', color='#6B6B6B', fontsize=7)
-    ax.text(-4.4, -0.2, 'Gini', ha='right', va='top', color='#6B6B6B', fontsize=7)
+        ax.text(x0, -0.06, t, ha='center', va='top', color=col if t in FOC else '#1a1a1a', fontsize=9)
+        ax.text(x0, -0.16, f'{L_.loc[t, "gini_r2"]:.2f}', ha='center', va='top', color='#6B6B6B', fontsize=8)
+    ax.text(-4.4, -0.16, 'Gini', ha='right', va='top', color='#6B6B6B', fontsize=8)
     ax.set_xlim(-6.5, 9 * 7.5 + 5); ax.set_ylim(-0.02, 1.02); ax.set_xticks([]); ax.spines['bottom'].set_visible(False)
-    ax.set_ylabel('Rank of day'); panel_letter(ax, 'a', dx=-0.06)
-    ax.plot([-5.5, -3.5], [0.9, 0.9], color='#1a1a1a', lw=1.2); ax.text(-5.5, 0.93, '2 RMS', color='#6B6B6B', fontsize=7)
+    ax.set_ylabel('Rank of day')
+    ax.plot([-5.5, -3.5], [0.9, 0.9], color='#1a1a1a', lw=1.2); ax.text(-5.5, 0.95, '2 RMS', color='#6B6B6B', fontsize=8)
+    fig1.savefig(out / 'fig_sectors.png')
 
-    ax = fig.add_subplot(gs[1, 0])
-    ax.plot(t3g, t4g, color='#9a9a9a', lw=1); ax.plot(1 / 3, 1 / 6, marker='*', ms=8, color=BLUE, ls='none')
-    ax.text(1 / 3 + 0.004, 1 / 6 - 0.006, 'exponential', color='#3d6a9f', fontsize=7)
-    ax.text(0.405, 0.207, 'generalized\nPareto', color='#6B6B6B', fontsize=7)
-    for _, rw in ky.iterrows():
-        ax.plot(rw.tau3, rw.tau4, 'o', ms=4, color=FOC.get(rw.ticker, '#4d4d4d'))
+    # Figure: L-moment map and clustering
+    fig2 = plt.figure(figsize=(7.2, 3.4), layout='constrained')
+    gs = fig2.add_gridspec(1, 2, width_ratios=[1.35, 1])
+    ax = fig2.add_subplot(gs[0, 0])
+    ax.plot(t3g, t4g, color='#9a9a9a', lw=1); ax.plot(1 / 3, 1 / 6, marker='*', ms=9, color=BLUE, ls='none')
+    ax.text(1 / 3 + 0.004, 1 / 6 - 0.004, 'exponential', color='#3d6a9f', fontsize=8, va='center')
+    ax.text(0.408, 0.213, 'generalized\nPareto', color='#6B6B6B', fontsize=8, ha='left', va='top')
+    xy = ky.set_index('ticker')[['tau3', 'tau4']]
+    for t, (x_, y_) in xy.iterrows():
+        ax.plot(x_, y_, 'o', ms=4.5, color=FOC.get(t, '#4d4d4d'), zorder=3)
     # label positions chosen for this data; move them if the points move
-    pos = {'SPY': (0.372, 0.214, 'left'), 'XLF': (0.414, 0.266, 'right'), 'XLK': (0.362, 0.201, 'left'),
-           'XLU': (0.335, 0.211, 'right'), 'XLI': (0.350, 0.205, 'left'), 'XLY': (0.348, 0.189, 'left')}
-    for t, (x_, y_, ha) in pos.items():
-        ax.text(x_, y_, t, color=FOC.get(t, '#1a1a1a'), fontsize=7, ha=ha)
-    ax.annotate('XLB, XLE,\nXLP, XLV', xy=(0.330, 0.190), xytext=(0.312, 0.172), fontsize=7, color='#1a1a1a',
-                arrowprops=dict(arrowstyle='-', color='#6B6B6B', lw=0.6))
-    ax.set_xlim(0.31, 0.44); ax.set_ylim(0.155, 0.28)
+    lab = {'SPY': (0.373, 0.214), 'XLF': (0.405, 0.264), 'XLK': (0.367, 0.2025), 'XLI': (0.350, 0.208),
+           'XLU': (0.322, 0.214), 'XLE': (0.316, 0.203), 'XLB': (0.316, 0.190), 'XLY': (0.351, 0.187),
+           'XLP': (0.318, 0.179), 'XLV': (0.347, 0.176)}
+    for t, (lx, ly) in lab.items():
+        x_, y_ = xy.loc[t]
+        ax.annotate(t, xy=(x_, y_), xytext=(lx, ly), fontsize=8, color=FOC.get(t, '#1a1a1a'), va='center',
+                    ha='right' if lx < x_ else 'left',
+                    arrowprops=dict(arrowstyle='-', color='#9a9a9a', lw=0.5, shrinkA=1, shrinkB=2.5))
+    ax.set_xlim(0.305, 0.43); ax.set_ylim(0.158, 0.275)
     ax.set_xlabel('L-skewness $\\tau_3$ of |r|'); ax.set_ylabel('L-kurtosis $\\tau_4$ of |r|')
-    ax.grid(True, color='#eeeeee', lw=0.5); ax.set_axisbelow(True); panel_letter(ax, 'b')
+    ax.grid(True, color='#eeeeee', lw=0.5); ax.set_axisbelow(True); panel_letter(ax, 'a')
 
-    ax = fig.add_subplot(gs[1, 1])
+    ax = fig2.add_subplot(gs[0, 1])
     hierarchy.dendrogram(Z, labels=T, ax=ax, color_threshold=0, above_threshold_color='#4d4d4d',
-                         leaf_font_size=7, orientation='top')
-    for lab in ax.get_xticklabels():
-        if lab.get_text() in FOC:
-            lab.set_color(FOC[lab.get_text()])
-    ax.set_ylabel('Distance between\nLorenz curves'); ax.tick_params(axis='x', length=0); ax.spines['bottom'].set_visible(False)
-    panel_letter(ax, 'c')
-    fig.savefig(out / 'fig_sectors.png')
-    plt.close(fig)
+                         leaf_font_size=8, orientation='top')
+    for lb in ax.get_xticklabels():
+        if lb.get_text() in FOC:
+            lb.set_color(FOC[lb.get_text()])
+    ax.set_ylabel('Distance between Lorenz curves'); ax.tick_params(axis='x', length=0); ax.spines['bottom'].set_visible(False)
+    panel_letter(ax, 'b')
+    fig2.savefig(out / 'fig_sectors_shape.png')
+    return fig1, fig2
 
 
 if __name__ == '__main__':

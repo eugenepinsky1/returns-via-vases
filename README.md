@@ -47,10 +47,11 @@ Run on the price files used for the paper, the scripts reproduce every table in 
 | `s14_bootstrap.py` | Appendix C, Table A3, and the intervals quoted in Sections 4, 5.1, 5.3 and 9 | `bootstrap_intervals.csv`, `bootstrap_contrasts.csv` |
 | `s15_lmoments.py` | Sections 5.4 and 5.5, Figure 6, Appendix Table A4 | `lmoments_full.csv`, `lmoments_bootstrap.csv`, `lmoments_standardized.csv`, `annual_shape.csv`, `fig_annual_shape.png` |
 | `s16_schematics.py` | Sections 6 and 8, Figures 7 and 10 (schematic vessels with Met Open Access photographs in `figures/photos/`) | `fig_exponential_vessel.png`, `fig_hazard_ladder.png` |
+| `s17_reading.py` | Section 4.1, Figure 1 (the vessel reading for returns, with Met Open Access photographs) | `fig_intro_cylinders.png` |
 
 `common.py` holds the shared pieces: data loading, the Gini coefficient, top shares, the Hill estimator, L-moments, drawdown episodes and the plotting style. The paper's other figures (1, 4, 6, 9, 13, 14 and 17) are reproduced from E. Pinsky, *The Vase as an Income Distribution*, and are not made here.
 
-The figures in `figures/` are those in the paper. Scripts s01–s09 draw the same figures with plain matplotlib settings, so small details of styling can differ; s07, s10, s11, s15 and s16 draw exactly the paper's Figures 5, 6, 7, 10, 12, 13 and 18. Tables 3, 7 and A2 are written as CSV files; `s10` prints the LaTeX rows of Table 3. Text labels in Figures 2, 3, 13 and 14 are placed by hand for this data and may need moving if the data change.
+The figures in `figures/` are those in the paper. Scripts s01–s09 draw the same figures with plain matplotlib settings, so small details of styling can differ; s07, s10, s11, s15, s16 and s17 draw exactly the paper's Figures 1, 5, 6, 7, 10, 12, 13 and 18. Tables 3, 7 and A2 are written as CSV files; `s10` prints the LaTeX rows of Table 3. Text labels in Figures 2, 3, 13 and 14 are placed by hand for this data and may need moving if the data change.
 
 ## Choices fixed in the code
 
@@ -64,7 +65,7 @@ The figures in `figures/` are those in the paper. Scripts s01–s09 draw the sam
 - Section 5.3 (`s13`) measures deviations from the median of log returns; the sub-periods are 1998–2007, 1998–2012, 2013–2026 and the full sample; the Gaussian and Laplace benchmarks are computed from the laws, not simulated.
 - Appendix C (`s14`) uses circular moving blocks of 21 trading days, the same blocks for all ten funds, 2000 resamples (seed 0) and percentile intervals; `s14` prints the LaTeX rows of Table A3.
 - Sections 5.4–5.5 (`s15`) use unbiased probability-weighted moments for the L-moments, calendar years with at least 200 trading days, a within-year bootstrap (300 resamples, seed 1) for the standard error of a year's L-kurtosis, and the block bootstrap of `s14` for Table A4, whose LaTeX rows it prints.
-- The photographs in `figures/photos/` are public-domain images from The Metropolitan Museum of Art's Open Access collection (objects 12.187.5, 1979.446 and 29.131.6).
+- The photographs in `figures/photos/` are public-domain images from The Metropolitan Museum of Art's Open Access collection (objects 01.4.86, 12.187.5, 1979.446 and 29.131.6).
 - Section 12 (`s11`) and Table A2 (`s12`) use demeaned returns. At each horizon h, statistics are averaged over the h possible starting days of non-overlapping h-day returns; the benchmark is 500 shuffles of the daily returns (seed 0).
 - Each run-up starts at the lowest close in the three years before the fund's peak. LPPLS bounds: 0.1 ≤ m ≤ 0.9, 6 ≤ ω ≤ 13, and t_c between the peak and 15% of the window length after it.
 

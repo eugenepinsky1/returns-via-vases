@@ -92,7 +92,7 @@ def main():
     plt = set_style()
     GRN, GRN_L, GRN_M, PUR = '#1b7837', '#d9f0d3', '#a6dba0', '#762a83'   # example colours: greens, purple accent
     figs = {}
-    SZ = (3.4, 2.15)
+    SZ = (7.2, 3.0)
     rad = np.sort(a); order = np.argsort(a, kind='stable')
 
     def discs(ax, radii, full=True, fc=GRN_L):

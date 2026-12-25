@@ -43,7 +43,7 @@ Run on the price files used for the paper, the scripts reproduce every table in 
 | `s10_volume_and_shadow.py` | Section 5, Figure 6, Table 3; correlation check of Section 9 | `volume_and_shadow.csv`, `fig_shadow.png` |
 | `s11_horizons.py` | Section 12, Figure 20, Table 10 | `horizons.csv`, `fig_horizons.png` |
 | `s12_split_2018.py` | Appendix Table A2 | `split_2018.csv` |
-| `s13_median_axis.py` | Section 5.4 and Remark 3 (median axis, MAD skewness and kurtosis, the waist) | `median_axis.csv`, `median_axis_stability.csv`, `median_axis_benchmarks.csv` |
+| `s13_median_axis.py` | Section 5.4 and Remarks 3 and 4 (median axis, mean or median axis, MAD skewness and kurtosis, the waist) | `median_axis.csv`, `median_axis_stability.csv`, `median_axis_benchmarks.csv` |
 | `s14_bootstrap.py` | Appendix C, Table A3, and the intervals quoted in Sections 4, 5.1, 5.4 and 9 | `bootstrap_intervals.csv`, `bootstrap_contrasts.csv` |
 | `s15_lmoments.py` | Sections 5.5 and 5.6, Figure 8, Appendix Table A4 | `lmoments_full.csv`, `lmoments_bootstrap.csv`, `lmoments_standardized.csv`, `annual_shape.csv`, `fig_annual_shape.png` |
 | `s16_schematics.py` | Sections 6 and 8, Figures 9 and 12 (schematic vessels with Met Open Access photographs in `figures/photos/`) | `fig_exponential_vessel.png`, `fig_hazard_ladder.png` |

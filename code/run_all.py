@@ -12,7 +12,7 @@ SCRIPTS = ['s01_sample_statistics.py', 's02_variance_vessels.py', 's03_tail_inde
            's05_kylix.py', 's06_drawdowns.py', 's07_sectors.py', 's08_crises.py', 's09_bubbles.py',
            's10_volume_and_shadow.py', 's11_horizons.py', 's12_split_2018.py',
            's13_median_axis.py', 's14_bootstrap.py', 's15_lmoments.py', 's16_schematics.py', 's17_reading.py',
-           's18_geometry.py', 's19_pappus.py']
+           's18_geometry.py', 's19_pappus.py', 's20_pools.py']
 
 if __name__ == '__main__':
     for s in SCRIPTS:

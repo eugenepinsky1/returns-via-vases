@@ -1,4 +1,4 @@
-"""Section 9: vessels across sectors (Figures 16 and 17, fig_sectors and fig_sectors_shape),
+"""Section 9: vessels across sectors (Figures 25 and 26, fig_sectors and fig_sectors_shape),
 Lorenz-curve distances and sector correlations on calm and volatile days.
 
 Writes lorenz_distance.csv, sector_correlation.csv, fig_sectors.png and fig_sectors_shape.png.
@@ -56,7 +56,7 @@ def main():
     corr.to_csv(out / 'sector_correlation.csv', index=False, float_format='%.4f')
     print(corr.round(3).to_string(index=False))
 
-    # ---- Figures 16 and 17
+    # ---- Figures 25 and 26
     plt = set_style()
     L_ = pd.read_csv(out / 'lorenz_variance.csv').set_index('ticker')
     ky = pd.read_csv(out / 'kylix_fit.csv')

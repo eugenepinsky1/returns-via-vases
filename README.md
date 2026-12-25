@@ -34,28 +34,28 @@ Run on the price files used for the paper, the scripts reproduce every table in 
 | `s01_sample_statistics.py` | Table 1 | `sample_statistics.csv`, `table1_stats.tex` |
 | `s02_variance_vessels.py` | Section 4.1, Figure 3, Table 2 (Gini and top shares) | `lorenz_variance.csv`, `fig_variance_vessels.png` |
 | `s03_tail_index.py` | Section 4.2, Figure 4, Table 2 (tail index) | `hill_tail_index.csv`, `running_kurtosis.csv`, `fig_tails_kurtosis.png` |
-| `s04_clustering.py` | Section 7, Figure 12, Table 2 | `clustering_ratio.csv`, `fig_clustering.png`, `table2_shape.tex` |
-| `s05_kylix.py` | Sections 4.3 and 6, Figure 11, Table 7 | `kylix_fit.csv`, `fig_kylix.png`, `table4_kylix.tex` |
-| `s06_drawdowns.py` | Section 8.2, Figure 15 | `drawdown_episodes.csv`, `drawdown_hazard.csv`, `fig_drawdowns.png` |
-| `s07_sectors.py` | Section 9, Figures 16 and 17 | `lorenz_distance.csv`, `sector_correlation.csv`, `fig_sectors.png`, `fig_sectors_shape.png` |
-| `s08_crises.py` | Section 10, Figure 18, Table 9 | `event_windows.csv`, `rolling_gini.csv`, `fig_events.png`, `table5_events.tex` |
-| `s09_bubbles.py` | Section 11, Figure 21, Table 10 | `bubble_fits.csv`, `fig_bubbles.png`, `table6_bubbles.tex` |
-| `s10_volume_and_shadow.py` | Section 5, Figure 7, Table 3; correlation check of Section 9 | `volume_and_shadow.csv`, `fig_shadow.png` |
-| `s11_horizons.py` | Section 12, Figure 22, Table 11 | `horizons.csv`, `fig_horizons.png` |
+| `s04_clustering.py` | Section 7, Figure 20, Table 2 | `clustering_ratio.csv`, `fig_clustering.png`, `table2_shape.tex` |
+| `s05_kylix.py` | Sections 4.3 and 6, Figure 18, Table 7 | `kylix_fit.csv`, `fig_kylix.png`, `table4_kylix.tex` |
+| `s06_drawdowns.py` | Section 8.2, Figure 24 | `drawdown_episodes.csv`, `drawdown_hazard.csv`, `fig_drawdowns.png` |
+| `s07_sectors.py` | Section 9, Figures 25 and 26 | `lorenz_distance.csv`, `sector_correlation.csv`, `fig_sectors.png`, `fig_sectors_shape.png` |
+| `s08_crises.py` | Section 10, Figure 27, Table 9 | `event_windows.csv`, `rolling_gini.csv`, `fig_events.png`, `table5_events.tex` |
+| `s09_bubbles.py` | Section 11, Figure 30, Table 10 | `bubble_fits.csv`, `fig_bubbles.png`, `table6_bubbles.tex` |
+| `s10_volume_and_shadow.py` | Section 5, Figure 8, Table 3; correlation check of Section 9 | `volume_and_shadow.csv`, `fig_shadow.png` |
+| `s11_horizons.py` | Section 12, Figure 31, Table 11 | `horizons.csv`, `fig_horizons.png` |
 | `s12_split_2018.py` | Appendix Table A2 | `split_2018.csv` |
 | `s13_median_axis.py` | Section 5.4 and Remarks 3 and 4 (median axis, mean or median axis, MAD skewness and kurtosis, the waist) | `median_axis.csv`, `median_axis_stability.csv`, `median_axis_benchmarks.csv` |
 | `s14_bootstrap.py` | Appendix C, Table A3, and the intervals quoted in Sections 4, 5.1, 5.4 and 9 | `bootstrap_intervals.csv`, `bootstrap_contrasts.csv` |
-| `s15_lmoments.py` | Sections 5.5 and 5.6, Figure 9, Appendix Table A4 | `lmoments_full.csv`, `lmoments_bootstrap.csv`, `lmoments_standardized.csv`, `annual_shape.csv`, `fig_annual_shape.png` |
-| `s16_schematics.py` | Sections 6 and 8.2, Figures 10 and 14 (schematic vessels with Met Open Access photographs in `figures/photos/`) | `fig_exponential_vessel.png`, `fig_hazard_ladder.png` |
+| `s15_lmoments.py` | Sections 5.5 and 5.6, Figure 16, Appendix Table A4 | `lmoments_full.csv`, `lmoments_bootstrap.csv`, `lmoments_standardized.csv`, `annual_shape.csv`, `fig_annual_shape.png` |
+| `s16_schematics.py` | Sections 6 and 8.2, Figures 17 and 23 (schematic vessels with Met Open Access photographs in `figures/photos/`) | `fig_exponential_vessel.png`, `fig_hazard_ladder.png` |
 | `s17_reading.py` | Section 4.1, Figure 1 (the vessel reading for returns, with Met Open Access photographs) | `fig_intro_cylinders.png` |
-| `s18_geometry.py` | Section 5.2, Propositions 3 and 4, Figure 8, Tables 4–6 (Pappus's theorems, centroids, two-level record, radius of gyration, the four axes) | `geometry.csv`, `table_geometry.tex`, `fig_geometry.png` |
+| `s18_geometry.py` | Section 5.2, Propositions 3 and 4, Figure 11, Tables 4–6 (Pappus's theorems, centroids, two-level record, radius of gyration, the four axes) | `geometry.csv`, `table_geometry.tex`, `fig_geometry.png` |
 | `s19_pappus.py` | Section 5.1, Figure 6 (Pappus's two theorems on a cone; no data) | `fig_pappus.png` |
-| `s20_pools.py` | Section 8.1, Proposition 10, Figure 13, Table 8 (drawdowns as pools, bounds on the maximum drawdown, 1000 random orders) | `pools.csv`, `table_pools.tex`, `fig_pools.png` |
-| `s21_toy.py` | Examples 1–10 and Figure 2 (the ten-day record worked by hand; no data; random orders enumerated over all 10! orders) | `toy_numbers.csv`, `fig_toy.png` |
+| `s20_pools.py` | Section 8.1, Proposition 10, Figure 22, Table 8 (drawdowns as pools, bounds on the maximum drawdown, 1000 random orders) | `pools.csv`, `table_pools.tex`, `fig_pools.png` |
+| `s21_toy.py` | Examples 1–10 and their small figures, Figures 2, 7, 9, 10, 12–15, 19 and 21 (the ten-day record worked by hand; no data; random orders enumerated over all 10! orders) | `toy_numbers.csv`, `fig_toy01_vessel.png` … `fig_toy10_pools.png` |
 
 `common.py` holds the shared pieces: data loading, the Gini coefficient, top shares, the Hill estimator, L-moments, drawdown episodes and the plotting style. The paper's other figures (1, 4, 6, 9, 13, 14 and 17) are reproduced from E. Pinsky, *The Vase as an Income Distribution*, and are not made here.
 
-The figures in `figures/` are those in the paper. Four of them are reproduced from Pinsky's vase paper and are not drawn by any script here: `fig_zipf.png` (Figure 5, horns of finite and infinite capacity), `fig1_spiral_pareto.png` (Figure 19, growth stopped at a random time), `fig5_discrete_scale.png` (Figure 20, discrete self-similarity; its panel (c) is reproduced from Shah (2025), CC BY 4.0) and `fig_selfsimilar_pareto.png` (Figure 23, self-similar subdivision). They are included so that `figures/` holds every figure of the paper. Scripts s01–s09 draw the same figures with plain matplotlib settings, so small details of styling can differ; s07, s10, s11, s15, s16, s17, s18, s19, s20 and s21 draw exactly the paper's Figures 1, 2, 6, 7, 8, 9, 10, 13, 14, 16, 17 and 22. Tables 3, 11 and A2 are written as CSV files; `s10` prints the LaTeX rows of Table 3, `s18` those of Table 5 and `s20` those of Table 8. Text labels in Figures 3, 4, 17 and 18 are placed by hand for this data and may need moving if the data change.
+The figures in `figures/` are those in the paper. Four of them are reproduced from Pinsky's vase paper and are not drawn by any script here: `fig_zipf.png` (Figure 5, horns of finite and infinite capacity), `fig1_spiral_pareto.png` (Figure 28, growth stopped at a random time), `fig5_discrete_scale.png` (Figure 29, discrete self-similarity; its panel (c) is reproduced from Shah (2025), CC BY 4.0) and `fig_selfsimilar_pareto.png` (Figure 32, self-similar subdivision). They are included so that `figures/` holds every figure of the paper. Scripts s01–s09 draw the same figures with plain matplotlib settings, so small details of styling can differ; s07, s10, s11, s15, s16, s17, s18, s19, s20 and s21 draw exactly the paper's Figures 1, 2, 6–17, 19, 21–23, 25, 26 and 31. Tables 3, 11 and A2 are written as CSV files; `s10` prints the LaTeX rows of Table 3, `s18` those of Table 5 and `s20` those of Table 8. Text labels in Figures 3, 4, 26 and 27 are placed by hand for this data and may need moving if the data change.
 
 ## Choices fixed in the code
 

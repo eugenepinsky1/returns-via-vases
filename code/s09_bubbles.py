@@ -1,4 +1,4 @@
-"""Section 11: LPPLS, power-law and exponential fits to three run-ups (Figure 21, fig_bubbles; Table 10).
+"""Section 11: LPPLS, power-law and exponential fits to three run-ups (Figure 30, fig_bubbles; Table 10).
 
 Writes bubble_fits.csv, fig_bubbles.png and table6_bubbles.tex.
 """

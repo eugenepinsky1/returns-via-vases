@@ -102,6 +102,16 @@ def main():
     put('rs_down_share', np.sum(r[~upd] ** 2) / np.sum(r ** 2))
     put('mean_up_move', r[upd].mean()); put('mean_down_move', r[~upd].mean())
     put('gini_sq_up', gini(r[upd] ** 2)); put('gini_sq_down', gini(r[~upd] ** 2))
+    # Small tables in the examples: wall split, shape three ways, risk denominators of reward-to-risk ratios
+    put('wall_up', np.sum(np.abs(r[upd])) / n); put('wall_down', np.sum(np.abs(r[~upd])) / n)
+    put('xbar_up', np.sum(r[upd] ** 2) / (2 * np.sum(np.abs(r[upd])))); put('xbar_down', np.sum(r[~upd] ** 2) / (2 * np.sum(np.abs(r[~upd]))))
+    m2 = np.mean((r - mu) ** 2); put('skew_moment', np.mean((r - mu) ** 3) / m2 ** 1.5); put('exkurt_moment', np.mean((r - mu) ** 4) / m2 ** 2 - 3)
+    xs_ = np.sort(r); ii = np.arange(1, n + 1)
+    bb = [np.mean(xs_ * np.prod([(ii - 1 - k) / (n - 1 - k) for k in range(j)], axis=0)) for j in range(4)]
+    l2_, l3_, l4_ = 2 * bb[1] - bb[0], 6 * bb[2] - 6 * bb[1] + bb[0], 20 * bb[3] - 30 * bb[2] + 12 * bb[1] - bb[0]
+    put('lmom_l2_unbiased', l2_); put('tau3', l3_ / l2_); put('tau4', l4_ / l2_)
+    put('downside_dev0', np.sqrt(np.sum(r[~upd] ** 2) / n)); put('ulcer', np.sqrt(np.mean(D[1:] ** 2))); put('mean_dd', np.mean(D[1:]))
+    put('mdd', D.max()); put('omega0', np.sum(r[upd]) / -np.sum(r[~upd]))
     t = pd.Series(q); t.to_csv(out / 'toy_numbers.csv', header=['value'])
     for k, v in q.items(): print(f'{k:32s} {v: .4f}')
     print('drawdowns by day', D[1:]); print('prices', p)

@@ -1,4 +1,4 @@
-"""The ten-day example used throughout the paper (Examples 1-11 and their figures, fig_toy01 to fig_toy12).
+"""The ten-day example used throughout the paper (Examples 1-12 and their figures, fig_toy01 to fig_toy12).
 
 Usage: python code/s21_toy.py [--out output]
 No data are read; the --data argument is accepted and ignored. The example is the record of daily
@@ -112,6 +112,12 @@ def main():
     put('lmom_l2_unbiased', l2_); put('tau3', l3_ / l2_); put('tau4', l4_ / l2_)
     put('downside_dev0', np.sqrt(np.sum(r[~upd] ** 2) / n)); put('ulcer', np.sqrt(np.mean(D[1:] ** 2))); put('mean_dd', np.mean(D[1:]))
     put('mdd', D.max()); put('omega0', np.sum(r[upd]) / -np.sum(r[~upd]))
+    # Section 5.3 example: Pietra index and Gini coefficient of gross returns X_t = p_t / p_{t-1}
+    Xg = p[1:] / p[:-1]; Xb = Xg.mean(); madX = np.mean(np.abs(Xg - Xb))
+    put('gross_mean', Xb); put('gross_mad', madX); put('gross_pietra', madX / (2 * Xb)); put('gross_gini', gini(Xg))
+    put('gross_days_above_mean', np.sum(Xg > Xb)); put('gross_poured', np.sum(np.clip(Xg - Xb, 0, None)) / np.sum(Xg))
+    put('simple_mad_half', np.mean(np.abs((Xg - 1) - (Xg - 1).mean())) / 2); put('log_mad_half', np.mean(np.abs(np.log(Xg) - np.log(Xg).mean())) / 2)
+    put('gross_min', Xg.min()); put('gross_max', Xg.max())
     t = pd.Series(q); t.to_csv(out / 'toy_numbers.csv', header=['value'])
     for k, v in q.items(): print(f'{k:32s} {v: .4f}')
     print('drawdowns by day', D[1:]); print('prices', p)

@@ -1,4 +1,4 @@
-"""The ten-day example used throughout the paper (Examples 1-10 and Figures 2, 7, 9, 10, 12-15, 19 and 21: fig_toy01 to fig_toy10).
+"""The ten-day example used throughout the paper (Examples 1-11 and their figures, fig_toy01 to fig_toy11).
 
 Usage: python code/s21_toy.py [--out output]
 No data are read; the --data argument is accepted and ignored. The example is the record of daily
@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # find common.py besid
 from common import parse_args, set_style, panel_letter, gini, ORG, BLUE
 
 R = np.array([1, 2, -1, 1, 1, -3, -6, 4, 1, 0], dtype=float)
+RN = np.array([1, 0, 0, 1, 0, 0, -4, 1, 1, 0], dtype=float)   # night moves (close to open); day = R - RN
 
 
 def main():
@@ -84,6 +85,13 @@ def main():
     put('MDD_random_median', np.median(MDDs)); put('MDD_random_mean', MDDs.mean())
     put('share_random_below', np.mean(MDDs < D.max())); put('share_random_equal', np.mean(MDDs == D.max()))
     put('MDD_random_min', MDDs.min()); put('MDD_random_max', MDDs.max())
+    # Example 11: night and day
+    rn_ = RN; rd_ = r - RN
+    put('night_var', np.mean((rn_ - rn_.mean()) ** 2)); put('day_var', np.mean((rd_ - rd_.mean()) ** 2))
+    put('cross', 2 * np.mean((rn_ - rn_.mean()) * (rd_ - rd_.mean())))
+    put('night_top_share', np.max(rn_ ** 2) / np.sum(rn_ ** 2)); put('day_top_share', np.max(rd_ ** 2) / np.sum(rd_ ** 2))
+    put('night_mean', rn_.mean()); put('day_mean', rd_.mean())
+    put('opens_check', np.sum(np.abs((100 + np.concatenate([[0], np.cumsum(r)]))[:-1] + rn_ - (100 + np.cumsum(r) - rd_))))
     t = pd.Series(q); t.to_csv(out / 'toy_numbers.csv', header=['value'])
     for k, v in q.items(): print(f'{k:32s} {v: .4f}')
     print('drawdowns by day', D[1:]); print('prices', p)
@@ -241,7 +249,18 @@ def main():
     ax.text(7.35, 93.4, 'deepest pool: 9\n6 ≤ 9 ≤ 10', color=PUR, fontsize=7)
     ax.set_xlabel('day'); ax.set_ylabel('price'); ax.set_xticks(range(0, 11, 2)); ax.set_ylim(93, 106)
     figs['fig_toy10_pools'] = fig
-    # Shows: fig_toy01..10: one small picture per example of the ten-day record (vessel, wall, Pappus, axes, straddle, median halves, waist, straddle prices, clustering, pools).
+    # 11. night and day
+    fig, ax = plt.subplots(figsize=SZ, layout='constrained')
+    rd_ = r - RN; days = np.arange(1, n + 1)
+    pos_n = np.where(RN > 0, RN, 0); neg_n = np.where(RN < 0, RN, 0)
+    ax.bar(days - 0.2, RN, width=0.38, color=GRN, label='night move (close to open)')
+    ax.bar(days + 0.2, rd_, width=0.38, color=PUR, label='day move (open to close)')
+    ax.plot(days, r, 'o', color='#1a1a1a', ms=4, label='close-to-close move')
+    ax.axhline(0, color='#1a1a1a', lw=0.6)
+    ax.set_xticks(days); ax.set_xlabel('day'); ax.set_ylabel('move'); ax.set_ylim(-7, 5)
+    ax.legend(loc='lower left', fontsize=7)
+    figs['fig_toy11_night_day'] = fig
+    # Shows: fig_toy01..11: one small picture per example of the ten-day record (vessel, wall, Pappus, axes, straddle, median halves, waist, straddle prices, clustering, pools, night and day).
     # Methods:
     # 1. The record r = (+1, +2, -1, +1, +1, -3, -6, +4, +1, 0), mean 0, median 1; prices start at 100.
     # 2. Vessels: one disc per day, radius |r| (or |r - 1| for the waist), re-stacked from calmest to wildest.

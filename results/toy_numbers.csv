@@ -68,3 +68,11 @@ share_random_below,0.6865079365079365
 share_random_equal,0.23015873015873015
 MDD_random_min,6.0
 MDD_random_max,10.0
+night_var,2.0
+day_var,2.8
+cross,2.2
+night_top_share,0.8
+day_top_share,0.32142857142857145
+night_mean,0.0
+day_mean,0.0
+opens_check,0.0

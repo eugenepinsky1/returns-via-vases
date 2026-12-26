@@ -37,26 +37,27 @@ Run on the price files used for the paper, the scripts reproduce every table in 
 | `s04_clustering.py` | Section 7, Figure 20, Table 2 | `clustering_ratio.csv`, `fig_clustering.png`, `table2_shape.tex` |
 | `s05_kylix.py` | Sections 4.3 and 6, Figure 18, Table 8 | `kylix_fit.csv`, `fig_kylix.png`, `table4_kylix.tex` |
 | `s06_drawdowns.py` | Section 8.2, Figure 24 | `drawdown_episodes.csv`, `drawdown_hazard.csv`, `fig_drawdowns.png` |
-| `s07_sectors.py` | Section 9, Figures 25 and 26 | `lorenz_distance.csv`, `sector_correlation.csv`, `fig_sectors.png`, `fig_sectors_shape.png` |
-| `s08_crises.py` | Section 10, Figure 27, Table 10 | `event_windows.csv`, `rolling_gini.csv`, `fig_events.png`, `table5_events.tex` |
-| `s09_bubbles.py` | Section 11, Figure 30, Table 11 | `bubble_fits.csv`, `fig_bubbles.png`, `table6_bubbles.tex` |
-| `s10_volume_and_shadow.py` | Section 5, Figure 8, Table 3; correlation check of Section 9 | `volume_and_shadow.csv`, `fig_shadow.png` |
-| `s11_horizons.py` | Section 12, Figure 31, Table 12 | `horizons.csv`, `fig_horizons.png` |
+| `s07_sectors.py` | Section 10, Figures 27 and 28 | `lorenz_distance.csv`, `sector_correlation.csv`, `fig_sectors.png`, `fig_sectors_shape.png` |
+| `s08_crises.py` | Section 11, Figure 29, Table 11 | `event_windows.csv`, `rolling_gini.csv`, `fig_events.png`, `table5_events.tex` |
+| `s09_bubbles.py` | Section 12, Figure 32, Table 12 | `bubble_fits.csv`, `fig_bubbles.png`, `table6_bubbles.tex` |
+| `s10_volume_and_shadow.py` | Section 5, Figure 8, Table 3; correlation check of Section 10 | `volume_and_shadow.csv`, `fig_shadow.png` |
+| `s11_horizons.py` | Section 13, Figure 33, Table 13 | `horizons.csv`, `fig_horizons.png` |
 | `s12_split_2018.py` | Appendix Table A2 | `split_2018.csv` |
 | `s13_median_axis.py` | Section 5.4 and Remarks 3 and 4 (median axis, mean or median axis, MAD skewness and kurtosis, the waist) | `median_axis.csv`, `median_axis_stability.csv`, `median_axis_benchmarks.csv` |
-| `s14_bootstrap.py` | Appendix C, Table A3, and the intervals quoted in Sections 4, 5.1, 5.4 and 9 | `bootstrap_intervals.csv`, `bootstrap_contrasts.csv` |
+| `s14_bootstrap.py` | Appendix C, Table A3, and the intervals quoted in Sections 4, 5.1, 5.4 and 10 | `bootstrap_intervals.csv`, `bootstrap_contrasts.csv` |
 | `s15_lmoments.py` | Sections 5.5 and 5.6, Figure 16, Appendix Table A4 | `lmoments_full.csv`, `lmoments_bootstrap.csv`, `lmoments_standardized.csv`, `annual_shape.csv`, `fig_annual_shape.png` |
 | `s16_schematics.py` | Sections 6 and 8.2, Figures 17 and 23 (schematic vessels with Met Open Access photographs in `figures/photos/`) | `fig_exponential_vessel.png`, `fig_hazard_ladder.png` |
 | `s17_reading.py` | Section 4.1, Figure 1 (the vessel reading for returns, with Met Open Access photographs) | `fig_intro_cylinders.png` |
 | `s18_geometry.py` | Section 5.2, Propositions 3 and 4, Figure 11, Tables 4–6 (Pappus's theorems, centroids, two-level record, radius of gyration, the four axes) | `geometry.csv`, `table_geometry.tex`, `fig_geometry.png` |
 | `s19_pappus.py` | Section 5.1, Figure 6 (Pappus's two theorems on a cone; no data) | `fig_pappus.png` |
 | `s20_pools.py` | Section 8.1, Proposition 10, Figure 22, Table 9 (drawdowns as pools, bounds on the maximum drawdown, 1000 random orders) | `pools.csv`, `table_pools.tex`, `fig_pools.png` |
-| `s21_toy.py` | Examples 1–10 and their small figures, Figures 2, 7, 9, 10, 12–15, 19 and 21 (the ten-day record worked by hand; no data; random orders enumerated over all 10! orders) | `toy_numbers.csv`, `fig_toy01_vessel.png` … `fig_toy10_pools.png` |
+| `s21_toy.py` | Examples 1–11 and their small figures, Figures 2, 7, 9, 10, 12–15, 19, 21 and 25 (the ten-day record worked by hand; no data; random orders enumerated over all 10! orders) | `toy_numbers.csv`, `fig_toy01_vessel.png` … `fig_toy11_night_day.png` |
 | `s22_octiles.py` | Section 5.4, Remark 5 and Table 7 (H, G and K from octiles by the midpoint, rectangle and C-Trapezoid rules of Kundu, Kaur and Pinsky 2026; the Markov bound) | `octiles.csv`, `table_octiles.tex` |
+| `s23_night_day.py` | Section 9, Proposition 11, Figure 26, Table 10 (each day split into night, previous close to open, and day, open to close; reads `raw/<TICKER>.csv`) | `night_day.csv`, `table_night_day.tex`, `fig_night_day.png` |
 
 `common.py` holds the shared pieces: data loading, the Gini coefficient, top shares, the Hill estimator, L-moments, drawdown episodes and the plotting style. The paper's other figures (1, 4, 6, 9, 13, 14 and 17) are reproduced from E. Pinsky, *The Vase as an Income Distribution*, and are not made here.
 
-The figures in `figures/` are those in the paper. Four of them are reproduced from Pinsky's vase paper and are not drawn by any script here: `fig_zipf.png` (Figure 5, horns of finite and infinite capacity), `fig1_spiral_pareto.png` (Figure 28, growth stopped at a random time), `fig5_discrete_scale.png` (Figure 29, discrete self-similarity; its panel (c) is reproduced from Shah (2025), CC BY 4.0) and `fig_selfsimilar_pareto.png` (Figure 32, self-similar subdivision). They are included so that `figures/` holds every figure of the paper. Scripts s01–s09 draw the same figures with plain matplotlib settings, so small details of styling can differ; s07, s10, s11, s15, s16, s17, s18, s19, s20 and s21 draw exactly the paper's Figures 1, 2, 6–17, 19, 21–23, 25, 26 and 31. Tables 3, 12 and A2 are written as CSV files; `s10` prints the LaTeX rows of Table 3, `s18` those of Table 5, `s20` those of Table 9 and `s22` those of Table 7. Text labels in Figures 3, 4, 26 and 27 are placed by hand for this data and may need moving if the data change.
+The figures in `figures/` are those in the paper. Four of them are reproduced from Pinsky's vase paper and are not drawn by any script here: `fig_zipf.png` (Figure 5, horns of finite and infinite capacity), `fig1_spiral_pareto.png` (Figure 30, growth stopped at a random time), `fig5_discrete_scale.png` (Figure 31, discrete self-similarity; its panel (c) is reproduced from Shah (2025), CC BY 4.0) and `fig_selfsimilar_pareto.png` (Figure 34, self-similar subdivision). They are included so that `figures/` holds every figure of the paper. Scripts s01–s09 draw the same figures with plain matplotlib settings, so small details of styling can differ; s07, s10, s11, s15, s16, s17, s18, s19, s20, s21 and s23 draw exactly the paper's Figures 1, 2, 6–17, 19, 21–23, 25–28 and 33. Tables 3, 13 and A2 are written as CSV files; `s10` prints the LaTeX rows of Table 3, `s18` those of Table 5, `s20` those of Table 9 `s22` those of Table 7 and `s23` those of Table 10. Text labels in Figures 3, 4, 28 and 29 are placed by hand for this data and may need moving if the data change.
 
 ## Choices fixed in the code
 
@@ -73,7 +74,8 @@ The figures in `figures/` are those in the paper. Four of them are reproduced fr
 - Appendix C (`s14`) uses circular moving blocks of 21 trading days, the same blocks for all ten funds, 2000 resamples (seed 0) and percentile intervals; `s14` prints the LaTeX rows of Table A3.
 - Sections 5.5–5.6 (`s15`) use unbiased probability-weighted moments for the L-moments, calendar years with at least 200 trading days, a within-year bootstrap (300 resamples, seed 1) for the standard error of a year's L-kurtosis, and the block bootstrap of `s14` for Table A4, whose LaTeX rows it prints.
 - The photographs in `figures/photos/` are public-domain images from The Metropolitan Museum of Art's Open Access collection (objects 01.4.86, 12.187.5, 1979.446 and 29.131.6).
-- Section 12 (`s11`) and Table A2 (`s12`) use demeaned returns. At each horizon h, statistics are averaged over the h possible starting days of non-overlapping h-day returns; the benchmark is 500 shuffles of the daily returns (seed 0).
+- Section 9 (`s23`) puts each open on the adjusted scale with that day's factor Adj Close / Close, so dividends fall in the night; night and day log returns add up to the close-to-close log return exactly. Days whose open equals the previous close are flagged as possibly stale.
+- Section 13 (`s11`) and Table A2 (`s12`) use demeaned returns. At each horizon h, statistics are averaged over the h possible starting days of non-overlapping h-day returns; the benchmark is 500 shuffles of the daily returns (seed 0).
 - Each run-up starts at the lowest close in the three years before the fund's peak. LPPLS bounds: 0.1 ≤ m ≤ 0.9, 6 ≤ ω ≤ 13, and t_c between the peak and 15% of the window length after it.
 
 ## License

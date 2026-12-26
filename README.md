@@ -53,7 +53,7 @@ Run on the price files used for the paper, the scripts reproduce every table in 
 | `s20_pools.py` | Section 8.1, Proposition 10, Figure 22, Table 9 (drawdowns as pools, bounds on the maximum drawdown, 1000 random orders) | `pools.csv`, `table_pools.tex`, `fig_pools.png` |
 | `s21_toy.py` | Examples 1–11 and their small figures, Figures 2, 7, 9, 10, 12–15, 19, 21, 25 and 26 (the ten-day record worked by hand; no data; random orders enumerated over all 10! orders) | `toy_numbers.csv`, `fig_toy01_vessel.png` … `fig_toy12_night_day_vessels.png` |
 | `s22_octiles.py` | Section 5.4, Remark 5 and Table 7 (H, G and K from octiles by the midpoint, rectangle and C-Trapezoid rules of Kundu, Kaur and Pinsky 2026; the Markov bound) | `octiles.csv`, `table_octiles.tex` |
-| `s23_night_day.py` | Section 9, Proposition 11, Figure 27, Table 10 (each day split into night, previous close to open, and day, open to close; reads `raw/<TICKER>.csv`) | `night_day.csv`, `table_night_day.tex`, `fig_night_day.png` |
+| `s23_night_day.py` | Section 9, Proposition 11, Figure 27, Table 10 (each day split into night, previous close to open, and day, open to close; reads `raw/<TICKER>.csv`) | `night_day.csv`, `table_night_day.tex`, `fig_night_day.png`, `night_day_noise.csv` (bounds on opening noise) |
 
 `common.py` holds the shared pieces: data loading, the Gini coefficient, top shares, the Hill estimator, L-moments, drawdown episodes and the plotting style. The paper's other figures (1, 4, 6, 9, 13, 14 and 17) are reproduced from E. Pinsky, *The Vase as an Income Distribution*, and are not made here.
 

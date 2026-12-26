@@ -15,7 +15,9 @@ about the median, per cent) of the three; the Gini coefficient of squared demean
 share of variance on the most volatile 1% of periods; the mean return per night and per day (basis
 points); the share of days whose open equals the previous close (a sign of a stale open); and the
 night share of variance recomputed without those days and over 2005-2026.
-Also writes table_night_day.tex (rows of Table 10) and fig_night_day.png (Figure 27).
+Also writes table_night_day.tex (rows of Table 10), fig_night_day.png (Figure 27) and night_day_noise.csv
+(the cross term over the full sample and 2011-2026, the bound it puts on each fund's opening error, and
+SPY's night share less an opening error of 3.5 bp).
 """
 import sys
 from pathlib import Path
@@ -77,6 +79,19 @@ def main():
                      f"{latex_num(100 * x.top1_night, 0)} & {latex_num(100 * x.top1_day, 0)} & "
                      f"{latex_num(x.mean_night_bp, 1)} & {latex_num(x.mean_day_bp, 1)} & {latex_num(x.night_share_no_stale, 2)}\\\\\n")
     print(open(out / 'table_night_day.tex').read())
+    # Opening noise (Section 9): if efficient night and day returns are not negatively correlated,
+    # sigma_e^2 <= -cov(night, day); SPY's opening error of 3.5 bp (2011-2026) is from Pinsky (2027, Risks).
+    nz = []
+    for f in FUNDS:
+        rc, rn, rd = series[f]
+        for lab, start in [('full', '1998-01-01'), ('2011-2026', '2011-01-01')]:
+            m = rn.index >= start; n_, d_, c_ = rn[m], rd[m], rc[m]
+            cov = np.cov(n_, d_, ddof=0)[0, 1]; v = c_.var(ddof=0)
+            row = dict(fund=f, period=lab, cross_share=2 * cov / v, noise_bound_bp=1e4 * np.sqrt(max(-cov, 0.0)),
+                       night_share=n_.var(ddof=0) / v)
+            if f == 'SPY': row['night_share_less_3.5bp'] = (n_.var(ddof=0) - 3.5e-4 ** 2) / v
+            nz.append(row)
+    pd.DataFrame(nz).round(4).to_csv(out / 'night_day_noise.csv', index=False)
 
     # ---------------------------------------------------------------- Figure 27
     plt = set_style()

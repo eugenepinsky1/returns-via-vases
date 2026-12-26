@@ -1,8 +1,8 @@
-"""Section 5, "Volume and Shadow": Table 3, Figure 8, and the correlation check of Section 9.
+"""Section 5, "Volume and Shadow": Table 4, Figure 9, and the correlation check of Section 10.
 
 Usage: python code/s10_volume_and_shadow.py [--data data/etf_data] [--out output]
 Reads daily adjusted closes (adj_close.csv). Writes volume_and_shadow.csv and fig_shadow.png,
-and prints the LaTeX rows of Table 3 and the sector-correlation check of Section 9. Returns are log returns,
+and prints the LaTeX rows of Table 4 and the sector-correlation check of Section 10. Returns are log returns,
 except for the Pietra index of gross returns, which uses simple returns.
 """
 import sys

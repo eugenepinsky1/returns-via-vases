@@ -113,13 +113,14 @@ def main():
     SZ = (7.2, 3.0)
     rad = np.sort(a); order = np.argsort(a, kind='stable')
 
-    def discs(ax, radii, full=True, fc=GRN_L):
+    RED, RED_L = '#b2182b', '#f4a582'   # down days (r < 0): red and hatched; up days (r >= 0): green
+    def discs(ax, radii, full=True, fc=GRN_L, up=None):
         for i, x in enumerate(radii):
-            ax.add_patch(plt.Rectangle((-x if full else 0, i / n), (2 if full else 1) * x, 1 / n, facecolor=fc,
-                                       edgecolor=GRN, lw=0.7))
+            pos = True if up is None else bool(up[i])
+            ax.add_patch(plt.Rectangle((-x if full else 0, i / n), (2 if full else 1) * x, 1 / n, facecolor=fc if pos else RED_L,
+                                       edgecolor=GRN if pos else RED, lw=0.7, hatch=None if pos else '////'))
 
     # 1. the record in time and its vessel, coloured by sign: (a) prices, (b) daily moves, (c) vessel, (d) up and down vessels
-    RED, RED_L = '#b2182b', '#f4a582'
     upd = r >= 0
     def sdisc(ax, x0, y, rr, pos):
         ax.add_patch(plt.Rectangle((x0 - rr, y), 2 * rr, 1 / n, facecolor=GRN_L if pos else RED_L,
@@ -167,7 +168,7 @@ def main():
 
     # 2. volume and wall: silhouette against the cylinder of equal volume
     fig, ax = plt.subplots(figsize=SZ, layout='constrained')
-    discs(ax, rad)
+    discs(ax, rad, up=r[order] >= 0)
     off = 9.5
     ax.add_patch(plt.Rectangle((off - sd, 0), 2 * sd, 1, facecolor='#eeeeee', edgecolor='#6B6B6B', lw=0.9))
     ax.text(0, 1.04, f'the record\nsilhouette 4, wall 4π', ha='center', va='bottom', fontsize=7)
@@ -179,14 +180,14 @@ def main():
 
     # 3. Pappus: half-silhouette with centroids and the two-level record
     fig, ax = plt.subplots(figsize=SZ, layout='constrained')
-    discs(ax, rad, full=False)
+    discs(ax, rad, full=False, up=r[order] >= 0)
     Rs = sd ** 2 / mad; hh = (mad / sd) ** 2; xb = sd ** 2 / (2 * mad); ys = (1 + gini(a)) / 2
     ax.plot([0, Rs, Rs, 0], [1 - hh, 1 - hh, 1, 1], color='#6B6B6B', ls='--', lw=0.9)
     ax.plot(mad, 0.5, 'o', ms=6, mfc=PUR, mec='white', zorder=5)
     ax.plot(xb, ys, 's', ms=6, mfc=GRN, mec='white', zorder=5)
     ax.annotate(f'centroid of the profile:\nMAD = 2, height 0.50', xy=(mad, 0.5), xytext=(2.8, 0.03), fontsize=7, color=PUR,
                 arrowprops=dict(arrowstyle='-', color=PUR, lw=0.6))
-    ax.annotate(f'centroid of the half-silhouette:\n$\\bar x$ = 1.75, height {ys:.2f}', xy=(xb, ys), xytext=(2.7, 0.66), fontsize=7,
+    ax.annotate(f'centroid of the half-silhouette:\n$\\bar x$ = 1.75, height {ys:.2f}', xy=(xb, ys), xytext=(4.3, 0.6), fontsize=7,
                 color=GRN, arrowprops=dict(arrowstyle='-', color=GRN, lw=0.6))
     ax.text(Rs + 0.1, 1 - hh - 0.03, 'two-level record:\n4/7 of days move 3.5', fontsize=7, color='#4d4d4d', va='top')
     ax.set_xlim(0, 7.5); ax.set_ylim(0, 1.02); ax.set_xlabel('distance from the axis'); ax.set_ylabel('rank of the day')
@@ -248,8 +249,8 @@ def main():
 
     # 7. the waist and the two halves
     fig, ax = plt.subplots(figsize=SZ, layout='constrained')
-    dm = np.sort(np.abs(r - M))
-    discs(ax, dm)
+    om = np.argsort(np.abs(r - M), kind='stable'); dm = np.abs(r - M)[om]
+    discs(ax, dm, up=r[om] >= 0)
     ax.plot([-1, 1], [0.5, 0.5], color=PUR, lw=2)
     ax.text(2.1, 0.5, 'waist: MedAD = 1', color=PUR, fontsize=7, va='center')
     ax.plot([-1.8, -1.8, 1.8, 1.8], [0, 1, 1, 0], color='#6B6B6B', ls='--', lw=0.9)
@@ -273,7 +274,9 @@ def main():
     # 9. clustering: squared moves in time order
     fig, ax = plt.subplots(figsize=SZ, layout='constrained')
     days = np.arange(1, n + 1)
-    ax.bar(days, r ** 2, color=[GRN_L if d not in (7, 8) else GRN_M for d in days], edgecolor=GRN, lw=0.7)
+    for d_, v in zip(days, r):
+        ax.bar(d_, v ** 2, color=(GRN_M if d_ == 8 else GRN_L) if v >= 0 else RED_L, edgecolor=GRN if v >= 0 else RED, lw=0.7,
+               hatch=None if v >= 0 else '////')
     ax.axvspan(6.5, 8.5, color=PUR, alpha=0.12, lw=0)
     ax.text(7.5, 38, 'two-day window:\n52 of 70 = 74%,\nκ = 1', ha='center', va='bottom', fontsize=7, color=PUR)
     ax.set_xticks(days); ax.set_xlabel('day'); ax.set_ylabel('squared move (slice area)'); ax.set_ylim(0, 52)
@@ -300,7 +303,7 @@ def main():
     ax.set_xticks(days); ax.set_xlabel('day'); ax.set_ylabel('move'); ax.set_ylim(-7, 5)
     ax.legend(loc='lower left', fontsize=7)
     figs['fig_toy11_night_day'] = fig
-    # 12. night, day and close-to-close vessels side by side, night and day in Figure 25's colours, close to close in the light green of the other examples
+    # 12. night, day and close-to-close vessels side by side, night and day in Figure 26's colours, close to close in the light green of the other examples
     fig, axs = plt.subplots(1, 3, figsize=SZ, layout='constrained', sharey=True)
     parts = [('night (close to open)', RN, 'white', GRN, GRN), ('day (open to close)', r - RN, 'white', PUR, PUR),
              ('close to close', r, GRN, GRN_L, GRN_M)]
@@ -327,8 +330,8 @@ def main():
     # Methods:
     # 1. The record r = (+1, +2, -1, +1, +1, -3, -6, +4, +1, 0), mean 0, median 1; prices start at 100.
     # 1a. Figure 2 colours each day by sign (green r >= 0, red and hatched r < 0) and splits the vessel at zero into an up and a down vessel (realized semivariances).
-    # 2. Vessels: one disc per day, radius |r| (or |r - 1| for the waist), re-stacked from calmest to wildest.
-    # 2a. Night and day: night move = open minus previous close, day move = close minus open; each vessel re-stacked about its own drift (mean), night and day in Figure 25's colours, close to close in light green; dashed cylinders of equal volume; day 7 outlined in black.
+    # 2. Vessels: one disc per day, radius |r| (or |r - 1| for the waist), re-stacked from calmest to wildest; green for r >= 0, red and hatched for r < 0.
+    # 2a. Night and day: night move = open minus previous close, day move = close minus open; each vessel re-stacked about its own drift (mean), night and day in Figure 26's colours, close to close in light green; dashed cylinders of equal volume; day 7 outlined in black.
     # 3. Axes: mean of (r-c)^2, |r-c| and the same weighted 0.8 below c and 0.2 above, each over its minimum.
     # 4. Straddles: the ten days as equally likely moves of a price of 100; payoff |S-K|.
     for name, f in figs.items():

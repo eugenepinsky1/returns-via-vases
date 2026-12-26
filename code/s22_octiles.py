@@ -1,5 +1,5 @@
 """Section 5.4, Remark "The median axis from octiles": the quadrature rules of Kundu, Kaur and Pinsky
-(2026) applied to the ten funds (Table 7), and the Markov bound on days far from the median axis.
+(2026) applied to the ten funds (Table 8), and the Markov bound on days far from the median axis.
 
 Usage: python code/s22_octiles.py [--data data/etf_data] [--out output]
 Reads daily log returns (log_returns.csv), in per cent. For each fund, with octiles O_i = Q(i/8)
@@ -12,7 +12,7 @@ and their midpoint, rectangle and C-Trapezoid approximations from the octiles:
               G = (mu - O4)/H, K = [3(O7-O1) - 3(O6-O2) + (O5-O3)] / [3(O7-O1) - 2(O6-O2) + 3(O5-O3)]
 It also writes the cubic end points C_L(0) = 4O1 - 6O2 + 4O3 - O4 and C_R(1) = -O4 + 4O5 - 6O6 + 4O7, the
 share of days outside them, and the share of days at least 3H from the median (Markov bound 1/3).
-Writes octiles.csv and table_octiles.tex (rows of Table 7); prints the Gaussian and Laplace values.
+Writes octiles.csv and table_octiles.tex (rows of Table 8); prints the Gaussian and Laplace values.
 """
 import sys
 from pathlib import Path

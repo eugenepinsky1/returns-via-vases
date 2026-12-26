@@ -1,4 +1,4 @@
-"""Section 5.6 and Table 8: does a vessel's shape persist from one calendar year to the next, and does it add to
+"""Section 5.6 and Table 9: does a vessel's shape persist from one calendar year to the next, and does it add to
 volatility in predicting next year's tail losses?
 
 For each fund and calendar year with at least 200 trading days (1999-2026): the standard deviation of
@@ -16,7 +16,7 @@ Intervals: 95% percentile intervals from 2000 resamples of whole years (all fund
 together), seed 20261225.
 
 Writes persistence.csv (each statistic with its interval), persistence_pairs.csv (the fund-year
-pairs) and table_persistence.tex (Table 8). Reads log_returns.csv from the data folder.
+pairs) and table_persistence.tex (Table 9). Reads log_returns.csv from the data folder.
 """
 import sys
 from pathlib import Path
@@ -97,7 +97,7 @@ def main():
     P.round(6).to_csv(out / 'persistence_pairs.csv', index=False)
     print(S.round(3).to_string(index=False))
 
-    # LaTeX table (Table 8)
+    # LaTeX table (Table 9)
     g = lambda k: stats_[k]
     def ci(k): e, lo, hi = g(k); return f"${e:.2f}$ & $[{lo:.2f},\\,{hi:.2f}]$".replace('-', '-')
     names = [('sd', 'Volatility $\\sigma$'), ('G', 'Gini coefficient of squared returns'), ('tau4', 'L-kurtosis $\\tau_4$'),

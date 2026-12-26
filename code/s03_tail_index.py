@@ -1,4 +1,4 @@
-"""Section 4.2: Hill tail indices and running excess kurtosis (Figure 4; Table 2, tail-index column).
+"""Section 4.3: Hill tail indices and running excess kurtosis (Figure 5; Table 2, tail-index column).
 
 Writes hill_tail_index.csv, running_kurtosis.csv and fig_tails_kurtosis.png.
 """

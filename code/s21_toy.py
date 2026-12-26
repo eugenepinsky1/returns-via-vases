@@ -263,11 +263,10 @@ def main():
     ax.set_xticks(days); ax.set_xlabel('day'); ax.set_ylabel('move'); ax.set_ylim(-7, 5)
     ax.legend(loc='lower left', fontsize=7)
     figs['fig_toy11_night_day'] = fig
-    # 12. night, day and close-to-close vessels side by side, in Figure 25's colours (night green, day purple, close to close black)
+    # 12. night, day and close-to-close vessels side by side, night and day in Figure 25's colours, close to close in the light green of the other examples
     fig, axs = plt.subplots(1, 3, figsize=SZ, layout='constrained', sharey=True)
-    PUR_L, PUR_M, GRY_L, GRY_M = '#e7d4e8', '#c2a5cf', '#e6e6e6', '#bdbdbd'
-    parts = [('night (close to open)', RN, GRN, GRN_L, GRN_M), ('day (open to close)', r - RN, PUR, PUR_L, PUR_M),
-             ('close to close', r, '#1a1a1a', GRY_L, GRY_M)]
+    parts = [('night (close to open)', RN, 'white', GRN, GRN), ('day (open to close)', r - RN, 'white', PUR, PUR),
+             ('close to close', r, GRN, GRN_L, GRN_M)]
     vols = [np.var(x) for _, x, *_ in parts]; crossv = vols[2] - vols[0] - vols[1]
     for j, (ax, (title, x, ec, fc, fc7)) in enumerate(zip(axs, parts)):
         m = x.mean(); dev = np.abs(x - m); o = np.argsort(dev, kind='stable')
@@ -275,9 +274,9 @@ def main():
             crash = k == 6
             ax.add_patch(plt.Rectangle((m - dev[k], i / n), 2 * dev[k], 1 / n, facecolor=fc7 if crash else fc,
                                        edgecolor='#1a1a1a' if crash else ec, lw=1.4 if crash else 0.7, zorder=3 if crash else 2))
-        sd_ = np.sqrt(vols[j]); ax.plot([m - sd_, m - sd_, m + sd_, m + sd_], [0, 1, 1, 0], color='#6B6B6B', ls='--', lw=0.9)
-        ax.plot([m, m], [0, 1.0], color=ec, lw=1.0)
-        ax.set_title(title, fontsize=8, loc='center', color=ec)
+        sd_ = np.sqrt(vols[j]); ax.plot([m - sd_, m - sd_, m + sd_, m + sd_], [0, 1, 1, 0], color='#6B6B6B' if j == 2 else '#d9d9d9', ls='--', lw=0.9, zorder=5)
+        ax.plot([m, m], [0, 1.0], color='#1a1a1a', lw=1.0, zorder=4)
+        ax.set_title(title, fontsize=8, loc='center', color=(fc if j < 2 else '#1a1a1a'))
         ax.set_xlim(-6.6, 6.6); ax.set_xticks([-6, -3, 0, 3, 6]); ax.set_ylim(0, 1.04)
         ax.spines['left'].set_bounds(0, 1)
         dr = f'{m:+.1f}'.replace('-', '−')
@@ -291,7 +290,7 @@ def main():
     # Methods:
     # 1. The record r = (+1, +2, -1, +1, +1, -3, -6, +4, +1, 0), mean 0, median 1; prices start at 100.
     # 2. Vessels: one disc per day, radius |r| (or |r - 1| for the waist), re-stacked from calmest to wildest.
-    # 2a. Night and day: night move = open minus previous close, day move = close minus open; each vessel re-stacked about its own drift (mean), in Figure 25's colours; dashed cylinders of equal volume; day 7 outlined in black.
+    # 2a. Night and day: night move = open minus previous close, day move = close minus open; each vessel re-stacked about its own drift (mean), night and day in Figure 25's colours, close to close in light green; dashed cylinders of equal volume; day 7 outlined in black.
     # 3. Axes: mean of (r-c)^2, |r-c| and the same weighted 0.8 below c and 0.2 above, each over its minimum.
     # 4. Straddles: the ten days as equally likely moves of a price of 100; payoff |S-K|.
     for name, f in figs.items():

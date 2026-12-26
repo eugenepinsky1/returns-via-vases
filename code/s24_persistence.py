@@ -1,4 +1,4 @@
-"""Section 5.6: does a vessel's shape persist from one calendar year to the next, and does it add to
+"""Section 5.6 and Table 8: does a vessel's shape persist from one calendar year to the next, and does it add to
 volatility in predicting next year's tail losses?
 
 For each fund and calendar year with at least 200 trading days (1999-2026): the standard deviation of
@@ -15,8 +15,8 @@ drawdown of the log price within the year. Each fund-year is paired with the fun
 Intervals: 95% percentile intervals from 2000 resamples of whole years (all funds of a year move
 together), seed 20261225.
 
-Writes persistence.csv (each statistic with its interval) and persistence_pairs.csv (the fund-year
-pairs). Reads log_returns.csv from the data folder.
+Writes persistence.csv (each statistic with its interval), persistence_pairs.csv (the fund-year
+pairs) and table_persistence.tex (Table 8). Reads log_returns.csv from the data folder.
 """
 import sys
 from pathlib import Path
@@ -96,6 +96,26 @@ def main():
     S.round(4).to_csv(out / 'persistence.csv', index=False)
     P.round(6).to_csv(out / 'persistence_pairs.csv', index=False)
     print(S.round(3).to_string(index=False))
+
+    # LaTeX table (Table 8)
+    g = lambda k: stats_[k]
+    def ci(k): e, lo, hi = g(k); return f"${e:.2f}$ & $[{lo:.2f},\\,{hi:.2f}]$".replace('-', '-')
+    names = [('sd', 'Volatility $\\sigma$'), ('G', 'Gini coefficient of squared returns'), ('tau4', 'L-kurtosis $\\tau_4$'),
+             ('top1', 'Share of the most volatile 1\\% of days')]
+    L = [r"\begin{table}[H]",
+         r"\caption{Persistence of shape and prediction of tail losses: 270 pairs of a fund's calendar year and the next, 1999--2026. Top: Spearman rank correlation between a measure in one year and the next, pooled over funds, and the mean over years of the rank correlation across the ten funds. Bottom: OLS of next year's log worst day, log maximum drawdown and log volatility on this year's log volatility ($R^2$, $\sigma$ only), then with this year's Gini coefficient of squared returns added ($R^2$, $\sigma$ and Gini, and its coefficient). Brackets: 95\% intervals from 2000 resamples of whole years.\label{tab:persistence}}",
+         r"\small", r"\begin{tabularx}{\textwidth}{lCCC}", r"\toprule",
+         r"\textbf{This year's measure} & \textbf{Next year, pooled} & \textbf{95\% interval} & \textbf{Within year}\\", r"\midrule"]
+    for v, nm in names:
+        L.append(f"{nm} & {ci('persist_pooled_' + v)} & ${g('persist_within_year_' + v)[0]:.2f}$\\\\")
+    L += [r"\midrule",
+          r"\textbf{Next year's outcome} & \boldmath{$R^2$}\textbf{, $\sigma$ only} & \boldmath{$R^2$}\textbf{, $\sigma$ and Gini} & \textbf{Gini coefficient [95\%]}\\", r"\midrule"]
+    for y, nm in [('lworst_n', 'Log worst day'), ('lmdd_n', 'Log maximum drawdown'), ('lsd_n', 'Log volatility')]:
+        e, lo, hi = g(f'coef_{y}_G')
+        L.append(f"{nm} & ${g(f'r2_{y}_sd_only')[0]:.3f}$ & ${g(f'r2_{y}_sd_G')[0]:.3f}$ & ${e:.2f}$ $[{lo:.2f},\\,{hi:.2f}]$\\\\")
+    L += [r"\bottomrule", r"\end{tabularx}", r"\end{table}"]
+    with open(out / 'table_persistence.tex', 'w') as fh:
+        fh.write('\n'.join(L) + '\n')
 
 
 if __name__ == '__main__':

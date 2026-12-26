@@ -1,4 +1,4 @@
-"""Section 13, "Other Horizons": vessels of returns aggregated over h trading days (Table 13, Figure 34).
+"""Section 13, "Other Horizons": vessels of returns aggregated over h trading days (Table 14, Figure 34).
 
 Usage: python code/s11_horizons.py [--data data/etf_data] [--out output]   (writes horizons.csv and fig_horizons.png)
 Each statistic is the average over the h possible starting days of non-overlapping h-day log returns.

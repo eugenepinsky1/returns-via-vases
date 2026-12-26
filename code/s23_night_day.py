@@ -1,6 +1,6 @@
 """Section 9, "Night and Day": each day's log return split into a night return (previous close to
 open) and a day return (open to close), the volumes of the three vessels, their shapes and their drift
-(Figure 27, fig_night_day; Table 10).
+(Figure 27, fig_night_day; Table 11).
 
 Usage: python code/s23_night_day.py [--data data/etf_data] [--out output]
 Reads the raw daily files raw/<TICKER>.csv (Open, Close, Adj Close) from the data folder, from
@@ -15,7 +15,7 @@ about the median, per cent) of the three; the Gini coefficient of squared demean
 share of variance on the most volatile 1% of periods; the mean return per night and per day (basis
 points); the share of days whose open equals the previous close (a sign of a stale open); and the
 night share of variance recomputed without those days and over 2005-2026.
-Also writes table_night_day.tex (rows of Table 10), fig_night_day.png (Figure 27) and night_day_noise.csv
+Also writes table_night_day.tex (rows of Table 11), fig_night_day.png (Figure 27) and night_day_noise.csv
 (the cross term over the full sample and 2011-2026, the bound it puts on each fund's opening error, and
 SPY's night share less an opening error of 3.5 bp).
 """

@@ -84,3 +84,12 @@ night_H,0.8
 day_H,1.2
 full_H,1.8
 opens_check,0.0
+up_days,7.0
+down_days,3.0
+rs_up,2.4
+rs_down,4.6
+rs_down_share,0.6571428571428571
+mean_up_move,1.4285714285714286
+mean_down_move,-3.3333333333333335
+gini_sq_up,0.642857142857143
+gini_sq_down,0.5072463768115942

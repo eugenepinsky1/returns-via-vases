@@ -95,6 +95,13 @@ def main():
     put('night_top_share_demeaned', np.max((rn_ - rn_.mean()) ** 2) / np.sum((rn_ - rn_.mean()) ** 2)); put('day_top_share_demeaned', np.max((rd_ - rd_.mean()) ** 2) / np.sum((rd_ - rd_.mean()) ** 2))
     put('night_H', np.mean(np.abs(rn_ - np.median(rn_)))); put('day_H', np.mean(np.abs(rd_ - np.median(rd_)))); put('full_H', np.mean(np.abs(r - np.median(r))))
     put('opens_check', np.sum(np.abs((100 + np.concatenate([[0], np.cumsum(r)]))[:-1] + rn_ - (100 + np.cumsum(r) - rd_))))
+    # Example 1, signed: realized semivariances, split at zero (up days r >= 0)
+    upd = r >= 0
+    put('up_days', upd.sum()); put('down_days', (~upd).sum())
+    put('rs_up', np.sum(r[upd] ** 2) / n); put('rs_down', np.sum(r[~upd] ** 2) / n)
+    put('rs_down_share', np.sum(r[~upd] ** 2) / np.sum(r ** 2))
+    put('mean_up_move', r[upd].mean()); put('mean_down_move', r[~upd].mean())
+    put('gini_sq_up', gini(r[upd] ** 2)); put('gini_sq_down', gini(r[~upd] ** 2))
     t = pd.Series(q); t.to_csv(out / 'toy_numbers.csv', header=['value'])
     for k, v in q.items(): print(f'{k:32s} {v: .4f}')
     print('drawdowns by day', D[1:]); print('prices', p)
@@ -111,21 +118,51 @@ def main():
             ax.add_patch(plt.Rectangle((-x if full else 0, i / n), (2 if full else 1) * x, 1 / n, facecolor=fc,
                                        edgecolor=GRN, lw=0.7))
 
-    # 1. the variance vessel
-    fig, ax = plt.subplots(figsize=SZ, layout='constrained')
-    discs(ax, rad)
-    for i, x in enumerate(rad):
-        v = r[order][i]; ax.text(7.0, (i + 0.5) / n, '0' if v == 0 else f'{v:+.0f}', fontsize=7, va='center', ha='center')
+    # 1. the record in time and its vessel, coloured by sign: (a) prices, (b) daily moves, (c) vessel, (d) up and down vessels
+    RED, RED_L = '#b2182b', '#f4a582'
+    upd = r >= 0
+    def sdisc(ax, x0, y, rr, pos):
+        ax.add_patch(plt.Rectangle((x0 - rr, y), 2 * rr, 1 / n, facecolor=GRN_L if pos else RED_L,
+                                   edgecolor=GRN if pos else RED, lw=0.7, hatch=None if pos else '////'))
+    fig, axs = plt.subplots(2, 2, figsize=(7.2, 5.6), layout='constrained', gridspec_kw=dict(width_ratios=[1, 1.25]))
+    ax = axs[0, 0]; days = np.arange(n + 1)
+    for t_ in range(1, n + 1):
+        ax.plot([t_ - 1, t_], [p[t_ - 1], p[t_]], color=GRN if upd[t_ - 1] else RED, lw=1.6)
+    ax.plot(days, p, 'o', color='#1a1a1a', ms=3, zorder=3)
+    ax.axhline(100, color='#bdbdbd', lw=0.6, zorder=0)
+    ax.set_xticks(days); ax.set_xlabel('day'); ax.set_ylabel('price (value of 100 invested)')
+    ax.set_title('prices', fontsize=8); ax.set_ylim(93.5, 106)
+    ax = axs[0, 1]; d1 = np.arange(1, n + 1)
+    for t_, v in zip(d1, r):
+        ax.bar(t_, v, width=0.7, color=GRN_L if v >= 0 else RED_L, edgecolor=GRN if v >= 0 else RED, lw=0.7, hatch=None if v >= 0 else '////')
+        ax.text(t_, v + (0.35 if v >= 0 else -0.35), '0' if v == 0 else f'{v:+.0f}', ha='center', va='bottom' if v >= 0 else 'top', fontsize=7,
+                color=GRN if v >= 0 else RED)
+    ax.axhline(0, color='#1a1a1a', lw=0.6); ax.set_xticks(d1); ax.set_xlabel('day'); ax.set_ylabel('move r (≈ return in %)')
+    ax.set_ylim(-7.8, 5.8); ax.set_title('daily moves: 7 up (green), 3 down (red)', fontsize=8)
+    ax = axs[1, 0]
+    for i, k in enumerate(order):
+        sdisc(ax, 0, i / n, a[k], upd[k])
+        v = r[k]; ax.text(7.0, (i + 0.5) / n, '0' if v == 0 else f'{v:+.0f}', fontsize=7, va='center', ha='center', color=GRN if v >= 0 else RED)
     ax.plot([-sd, -sd, sd, sd], [0, 1, 1, 0], color='#6B6B6B', ls='--', lw=0.9)
     yc = (1 + gini(sq)) / 2
     ax.plot(0, yc, 'D', ms=5, mfc='#1a1a1a', mec='white', zorder=5)
-    ax.annotate(f'center of mass,\nheight {yc:.2f}', xy=(0, yc), xytext=(-12.5, 0.62), fontsize=7, arrowprops=dict(arrowstyle='-', lw=0.6))
-    ax.annotate('crash day: 36 of 70,\n51% of the volume', xy=(-6, 0.95), xytext=(-12.5, 0.2), fontsize=7,
-                arrowprops=dict(arrowstyle='-', lw=0.6))
-    ax.text(-12.5, 0.02, f'dashed: cylinder of\nequal volume, radius √7', fontsize=7, color='#4d4d4d')
-    ax.set_xlim(-12.8, 7.6); ax.set_ylim(0, 1.02); ax.set_xticks([-6, -3, 0, 3, 6]); ax.set_xticklabels(['6', '3', '0', '3', '6'])
-    ax.set_xlabel('radius |r| (one disc per day)'); ax.set_ylabel('rank of the day')
-    ax.spines['left'].set_bounds(0, 1)
+    ax.annotate(f'center of\nmass, {yc:.2f}', xy=(0, yc), xytext=(-12.3, 0.55), fontsize=7, arrowprops=dict(arrowstyle='-', lw=0.6))
+    ax.annotate('crash day:\n36 of 70, 51%', xy=(-6, 0.95), xytext=(-12.3, 0.24), fontsize=7, arrowprops=dict(arrowstyle='-', lw=0.6))
+    ax.set_xlim(-12.6, 7.8); ax.set_ylim(0, 1.03); ax.set_xticks([-6, -3, 0, 3, 6]); ax.set_xticklabels(['6', '3', '0', '3', '6'])
+    ax.set_xlabel('radius |r| (one disc per day)'); ax.set_ylabel('rank of the day'); ax.spines['left'].set_bounds(0, 1)
+    ax.set_title('the vessel, re-stacked', fontsize=8)
+    ax = axs[1, 1]; cx = {True: 0.0, False: 13.0}
+    for pos in (True, False):
+        idx = [k for k in order if upd[k] == pos]
+        for i, k in enumerate(idx): sdisc(ax, cx[pos], i / n, a[k], pos)
+        vv = np.sum(r[idx] ** 2) / n
+        ax.text(cx[pos], len(idx) / n + 0.04, f"{'up' if pos else 'down'} days: {len(idx)} of 10\nvolume {vv:.1f} ({vv / sd ** 2:.0%})",
+                ha='center', va='bottom', fontsize=7, color=GRN if pos else RED)
+    ax.text(6.5, 0.02, f'volume 7 = {np.sum(r[upd] ** 2) / n:.1f} + {np.sum(r[~upd] ** 2) / n:.1f}', ha='center', fontsize=7)
+    ax.set_xlim(-7, 20); ax.set_ylim(0, 1.03); ax.set_xticks([]); ax.spines['bottom'].set_visible(False)
+    ax.spines['left'].set_bounds(0, 1); ax.set_title('split at zero into an up and a down vessel', fontsize=8)
+    for axx, L in zip(axs.flat, 'abcd'):
+        panel_letter(axx, L)
     figs['fig_toy01_vessel'] = fig
 
     # 2. volume and wall: silhouette against the cylinder of equal volume
@@ -289,6 +326,7 @@ def main():
     # Shows: fig_toy01..12: one small picture per example of the ten-day record (vessel, wall, Pappus, axes, straddle, median halves, waist, straddle prices, clustering, pools, night and day moves, night and day vessels).
     # Methods:
     # 1. The record r = (+1, +2, -1, +1, +1, -3, -6, +4, +1, 0), mean 0, median 1; prices start at 100.
+    # 1a. Figure 2 colours each day by sign (green r >= 0, red and hatched r < 0) and splits the vessel at zero into an up and a down vessel (realized semivariances).
     # 2. Vessels: one disc per day, radius |r| (or |r - 1| for the waist), re-stacked from calmest to wildest.
     # 2a. Night and day: night move = open minus previous close, day move = close minus open; each vessel re-stacked about its own drift (mean), night and day in Figure 25's colours, close to close in light green; dashed cylinders of equal volume; day 7 outlined in black.
     # 3. Axes: mean of (r-c)^2, |r-c| and the same weighted 0.8 below c and 0.2 above, each over its minimum.

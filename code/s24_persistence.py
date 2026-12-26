@@ -1,4 +1,4 @@
-"""Section 6.5: does a vessel's shape persist from one calendar year to the next, and does it add to
+"""Section 5.6: does a vessel's shape persist from one calendar year to the next, and does it add to
 volatility in predicting next year's tail losses?
 
 For each fund and calendar year with at least 200 trading days (1999-2026): the standard deviation of

@@ -1,4 +1,4 @@
-"""Section 10: vessels around market crises (Figure 27, fig_events; Table 9).
+"""Section 10: vessels around market crises (Figure 27, fig_events; Table 10).
 
 Episodes = SPY drawdowns (total return, high to next new high) of 15% or more.
 Writes event_windows.csv, rolling_gini.csv, fig_events.png and table5_events.tex.
@@ -116,7 +116,7 @@ def main():
     fig.savefig(out / 'fig_events.png')
     plt.close(fig)
 
-    # ---- Table 9
+    # ---- Table 10
     L = [r"\begin{table}[H]", r"\caption{Market episodes: SPY drawdowns (total return) of 15\% or more, from the high to the trough. For each: trading days from high to trough; SPY's depth; the deepest and shallowest drawdowns among the ten funds within the episode; SPY's annualized volatility in the 252 days before the high, from high to trough, and in the 252 days after the trough; and the fund for which the episode held the largest share of its total 1998--2026 variance.\label{tab:events}}",
          r"\begin{adjustwidth}{-\extralength}{0cm}", r"\small", r"\begin{tabularx}{\fulllength}{Xlrrllrrrl}", r"\toprule",
          r" & & & \textbf{SPY} & & & \multicolumn{3}{c}{\textbf{SPY volatility (\%)}} & \textbf{Largest}\\",

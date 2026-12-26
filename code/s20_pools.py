@@ -1,6 +1,6 @@
 """Section 8.1, "Drawdowns as Pools": the pools that the log-price path traps, the re-stacked
 drawdown vessel, the bounds on the maximum drawdown, and the maximum drawdown against shuffled
-orders of the same days (Figure 22, Table 8).
+orders of the same days (Figure 22, Table 9).
 
 Usage: python code/s20_pools.py [--data data/etf_data] [--out output]
 Reads daily log returns (log_returns.csv). The log price is the running sum of the log returns,
@@ -10,7 +10,7 @@ writes pools.csv with: the maximum drawdown (log and simple), the largest one-da
 all daily losses (the bounds of Proposition prop:pools), the share of days at a high, the mean and the
 root-mean-square drawdown, sigma^2/(2 mu), and the maximum drawdown of 1000 random orders of the
 same returns (seed 0): its median, 2.5th and 97.5th percentiles, and the share below the actual one.
-Also writes table_pools.tex (rows of Table 8) and fig_pools.png (Figure 22).
+Also writes table_pools.tex (rows of Table 9) and fig_pools.png (Figure 22).
 """
 import sys
 from pathlib import Path

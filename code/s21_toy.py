@@ -1,4 +1,4 @@
-"""The ten-day example used throughout the paper (Examples 1-12 and their figures, fig_toy01 to fig_toy12).
+"""The ten-day example used throughout the paper (Examples 1-13 and their figures, fig_toy01 to fig_toy12).
 
 Usage: python code/s21_toy.py [--out output]
 No data are read; the --data argument is accepted and ignored. The example is the record of daily
@@ -118,6 +118,25 @@ def main():
     put('gross_days_above_mean', np.sum(Xg > Xb)); put('gross_poured', np.sum(np.clip(Xg - Xb, 0, None)) / np.sum(Xg))
     put('simple_mad_half', np.mean(np.abs((Xg - 1) - (Xg - 1).mean())) / 2); put('log_mad_half', np.mean(np.abs(np.log(Xg) - np.log(Xg).mean())) / 2)
     put('gross_min', Xg.min()); put('gross_max', Xg.max())
+    # Item: Gini of r^2 within each colour (Table 3's columns)
+    put('gini_sq_all', gini(r ** 2))
+    # Item: octile approximations of H, G and K (Table 8), with numpy's default quantiles as in s22
+    from s22_octiles import rules
+    Oc = np.quantile(r, [i / 8 for i in range(1, 8)]); qo = rules(Oc)
+    for i_, v_ in enumerate(Oc, 1): put(f'octile_{i_}', v_)
+    for k_ in ['h_mid', 'h_rect', 'h_ct', 'g_mid', 'g_ct', 'k_mid', 'k_ct', 'cl', 'cr']: put('oct_' + k_, qo[k_])
+    # Item: L-moments of |r| against the exponential (Table 10), Hill on the top 3, three slices of |r| > 0
+    from common import lmom_ratios, hill
+    _, t3a, t4a = lmom_ratios(np.abs(r)); put('abs_tau3', t3a); put('abs_tau4', t4a)
+    put('hill_k3', hill(np.abs(r), 3)); put('hill_k4', hill(np.abs(r), 4))
+    ab = np.abs(r[r != 0]); Q1a, Ma, Q3a = np.quantile(ab, [.25, .5, .75]); put('abs_Q1', Q1a); put('abs_M', Ma); put('abs_Q3', Q3a)
+    put('three_trapezoid', (Q1a + Q3a) / (2 * (Q3a - Q1a)))
+    # Item: two-day vessels (Table 15), non-overlapping two-day sums averaged over the two starting days
+    def hstats(x):
+        d = x - x.mean(); return gini(d * d), np.mean(np.abs(d)) / np.sqrt(np.mean(d * d))
+    c_ = np.r_[0, np.cumsum(r)]; hs = np.mean([hstats(np.diff(c_[o::2])) for o in range(2)], 0)
+    put('two_day_gini', hs[0]); put('two_day_geary', hs[1]); put('one_day_geary', np.mean(np.abs(r - mu)) / sd)
+    for o in range(2): put(f'two_day_sums_start{o}_n', len(np.diff(c_[o::2])))
     t = pd.Series(q); t.to_csv(out / 'toy_numbers.csv', header=['value'])
     for k, v in q.items(): print(f'{k:32s} {v: .4f}')
     print('drawdowns by day', D[1:]); print('prices', p)
@@ -301,8 +320,10 @@ def main():
     # 10. pools
     fig, ax = plt.subplots(figsize=SZ, layout='constrained')
     dd = np.arange(0, n + 1); top_ = np.maximum.accumulate(p)
-    ax.fill_between(dd, p, top_, color=GRN_M, lw=0)
-    ax.plot(dd, p, 'o-', color='#1a1a1a', ms=3, lw=1); ax.plot(dd, top_, color=GRN, ls='--', lw=0.9)
+    ax.fill_between(dd, p, top_, color='#9ec1e6', lw=0)   # water of the pools in light blue as in the funds' pool figure; price segments green (up) and red (down)
+    for t_ in range(1, n + 1):
+        ax.plot([t_ - 1, t_], [p[t_ - 1], p[t_]], color=GRN if r[t_ - 1] >= 0 else RED, lw=1.4)
+    ax.plot(dd, p, 'o', color='#1a1a1a', ms=3); ax.plot(dd, top_, color='#1f4e8c', ls='--', lw=0.9)
     k = int(np.argmax(D))
     ax.annotate('', xy=(k, p[k]), xytext=(k, top_[k]), arrowprops=dict(arrowstyle='<->', color=PUR, lw=1))
     ax.text(7.35, 93.4, 'deepest pool: 9\n6 ≤ 9 ≤ 10', color=PUR, fontsize=7)

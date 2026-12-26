@@ -28,7 +28,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # find common.py besid
 from common import parse_args, set_style, panel_letter, gini, latex_num, ORG
 
 FUNDS = ["SPY", "XLB", "XLE", "XLF", "XLI", "XLK", "XLP", "XLV", "XLU", "XLY"]
-NIGHT, DAY, FULL = '#1f4e8c', ORG, '#1a1a1a'
+NIGHT, DAY, FULL = '#1f4e8c', '#e08214', '#7f7f7f'   # night navy, day amber, close to close grey (green and red mean up and down days)
 
 
 def split(data, f):

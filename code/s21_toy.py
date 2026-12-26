@@ -214,15 +214,15 @@ def main():
     # 5. straddle at the forward
     fig, ax = plt.subplots(figsize=SZ, layout='constrained')
     xs = np.linspace(92.5, 106, 200)
-    ax.plot(xs, np.abs(xs - 100), color='#1a1a1a', lw=1)
+    ax.plot(xs, np.abs(xs - 100), color='#7f7f7f', lw=1)
     vals, cnt = np.unique(S, return_counts=True)
     for v, c in zip(vals, cnt):
-        col = GRN if v > 100 else (PUR if v < 100 else '#6B6B6B')
+        col = GRN if v > 100 else (RED if v < 100 else '#6B6B6B')
         ax.scatter([v] * c, [abs(v - 100)] * c, s=[18 * c], color=col, zorder=5)
         if c > 1: ax.text(v + 0.3, abs(v - 100) - 0.75, f'×{c}', fontsize=7, color=col)
     ax.axhline(2, color='#6B6B6B', ls='--', lw=0.8)
     ax.text(105.9, 0.4, 'dashed: average\npayoff 2 = MAD', ha='right', va='bottom', fontsize=7)
-    ax.text(103.6, 5.0, 'call: 1', color=GRN, fontsize=7); ax.text(93.0, 5.0, 'put: 1', color=PUR, fontsize=7)
+    ax.text(103.6, 5.0, 'call: 1', color=GRN, fontsize=7); ax.text(93.0, 5.0, 'put: 1', color=RED, fontsize=7)
     ax.set_xlabel('price tomorrow (strike 100 = forward)'); ax.set_ylabel('straddle payoff')
     ax.set_ylim(-0.3, 6.6)
     figs['fig_toy05_straddle'] = fig
@@ -292,21 +292,22 @@ def main():
     ax.text(7.35, 93.4, 'deepest pool: 9\n6 ≤ 9 ≤ 10', color=PUR, fontsize=7)
     ax.set_xlabel('day'); ax.set_ylabel('price'); ax.set_xticks(range(0, 11, 2)); ax.set_ylim(93, 106)
     figs['fig_toy10_pools'] = fig
-    # 11. night and day
+    # 11. night and day (night navy, day amber, close to close grey: green and red mean up and down days)
+    NGT, DAYC, FULLC, FULL_L = '#1f4e8c', '#e08214', '#7f7f7f', '#e0e0e0'
     fig, ax = plt.subplots(figsize=SZ, layout='constrained')
     rd_ = r - RN; days = np.arange(1, n + 1)
     pos_n = np.where(RN > 0, RN, 0); neg_n = np.where(RN < 0, RN, 0)
-    ax.bar(days - 0.2, RN, width=0.38, color=GRN, label='night move (close to open)')
-    ax.bar(days + 0.2, rd_, width=0.38, color=PUR, label='day move (open to close)')
-    ax.plot(days, r, 'o', color='#1a1a1a', ms=4, label='close-to-close move')
+    ax.bar(days - 0.2, RN, width=0.38, color=NGT, label='night move (close to open)')
+    ax.bar(days + 0.2, rd_, width=0.38, color=DAYC, label='day move (open to close)')
+    ax.plot(days, r, 'o', color=FULLC, ms=4, label='close-to-close move')
     ax.axhline(0, color='#1a1a1a', lw=0.6)
     ax.set_xticks(days); ax.set_xlabel('day'); ax.set_ylabel('move'); ax.set_ylim(-7, 5)
     ax.legend(loc='lower left', fontsize=7)
     figs['fig_toy11_night_day'] = fig
-    # 12. night, day and close-to-close vessels side by side, night and day in Figure 26's colours, close to close in the light green of the other examples
+    # 12. night, day and close-to-close vessels side by side, night and day in the colours of the night-day bars, close to close in grey
     fig, axs = plt.subplots(1, 3, figsize=SZ, layout='constrained', sharey=True)
-    parts = [('night (close to open)', RN, 'white', GRN, GRN), ('day (open to close)', r - RN, 'white', PUR, PUR),
-             ('close to close', r, GRN, GRN_L, GRN_M)]
+    parts = [('night (close to open)', RN, 'white', NGT, NGT), ('day (open to close)', r - RN, 'white', DAYC, DAYC),
+             ('close to close', r, FULLC, FULL_L, '#bdbdbd')]
     vols = [np.var(x) for _, x, *_ in parts]; crossv = vols[2] - vols[0] - vols[1]
     for j, (ax, (title, x, ec, fc, fc7)) in enumerate(zip(axs, parts)):
         m = x.mean(); dev = np.abs(x - m); o = np.argsort(dev, kind='stable')
